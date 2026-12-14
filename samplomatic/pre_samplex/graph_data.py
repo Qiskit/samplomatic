@@ -27,7 +27,7 @@ from ..exceptions import SamplexBuildError
 from ..partition import QubitIndicesPartition, SubsystemIndicesPartition
 from ..synths import Synth
 from ..trace_info import TraceInfo
-from ..virtual_registers import VirtualType
+from ..virtual_registers import U2Register, VirtualType
 from ..visualization.hover_style import EdgeStyle, NodeStyle
 
 
@@ -277,6 +277,13 @@ class PrePropagate(PreNode):
     automatically extracted from the operation.
     """
 
+    bounded_unitaries: np.ndarray | None = None
+    """Optional stacked ``(num_subsystems, 1, 2, 2)`` unitary array for merged 1Q ``MULTIPLY`` ops.
+
+    Populated when parallel non-parameterized 1-qubit gates with distinct bound operations (for
+    example ``ry(0.3)`` and ``ry(0.5)``) are merged into a single ``PrePropagate`` node.
+    """
+
     commutant_twirl: bool = False
     """Whether this operation should be twirled with its commutant.
 
@@ -297,6 +304,15 @@ class PrePropagate(PreNode):
                 raise SamplexBuildError(
                     "The number of bounded parameters does not match the number of subsystems."
                 )
+        if self.bounded_unitaries is not None and self.bounded_unitaries.shape != (
+            len(self.partition),
+            1,
+            2,
+            2,
+        ):
+            raise SamplexBuildError(
+                "The number of bounded unitaries does not match the number of subsystems."
+            )
 
     def get_style(self):
         return (
@@ -345,6 +361,25 @@ class PrePropagate(PreNode):
             )
         else:
             params = [p for node in nodes for p in node.params]
+            bounded_unitaries = None
+            if (
+                nodes[0].mode is InstructionMode.MULTIPLY
+                and nodes[0].operation.num_qubits == 1
+                and not nodes[0].operation.is_parameterized()
+                and any(
+                    node.bounded_unitaries is not None or node.operation != nodes[0].operation
+                    for node in nodes
+                )
+            ):
+                bounded_unitaries = np.concatenate(
+                    [
+                        node.bounded_unitaries
+                        if node.bounded_unitaries is not None
+                        else np.asarray(node.operation, dtype=U2Register.DTYPE).reshape(1, 1, 2, 2)
+                        for node in nodes
+                    ],
+                    axis=0,
+                )
             return cls(
                 combined_subsystems,
                 nodes[0].direction,
@@ -352,6 +387,7 @@ class PrePropagate(PreNode):
                 combined_partition,
                 nodes[0].mode,
                 params=params,
+                bounded_unitaries=bounded_unitaries,
                 commutant_twirl=nodes[0].commutant_twirl,
                 trace_info=merged_trace_info,
             )
@@ -362,6 +398,12 @@ class PrePropagate(PreNode):
             and self.subsystems == other.subsystems
             and self.operation == other.operation
             and self.direction == other.direction
+            and (
+                self.bounded_unitaries is None
+                if other.bounded_unitaries is None
+                else other.bounded_unitaries is not None
+                and np.array_equal(self.bounded_unitaries, other.bounded_unitaries)
+            )
         )
 
 

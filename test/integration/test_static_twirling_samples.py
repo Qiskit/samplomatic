@@ -479,6 +479,32 @@ def make_circuits():
 
     yield circuit, "rzz_non_clifford_bound_angle_and_cz_overlap"
 
+    for gate_name, params0, params1 in [
+        ("ry", (0.3,), (0.5,)),
+        ("p", (0.3,), (0.5,)),
+        ("u", (0.1, 0.2, 0.3), (0.4, 0.5, 0.6)),
+        ("r", (0.2, 0.4), (0.7, 0.9)),
+    ]:
+        circuit = QuantumCircuit(2)
+        with circuit.box([Twirl()]):
+            getattr(circuit, gate_name)(*params0, 0)
+            getattr(circuit, gate_name)(*params1, 1)
+            circuit.cz(0, 1)
+        with circuit.box([Twirl(dressing="right")]):
+            circuit.noop(0, 1)
+
+        yield circuit, f"distinct_bound_{gate_name}_left_dressed"
+
+    circuit = QuantumCircuit(2)
+    with circuit.box([Twirl()]):
+        circuit.noop(0, 1)
+    with circuit.box([Twirl(dressing="right")]):
+        circuit.cz(0, 1)
+        circuit.ry(0.3, 0)
+        circuit.ry(0.5, 1)
+
+    yield circuit, "distinct_bound_ry_right_dressed"
+
 
 def pytest_generate_tests(metafunc):
     if "circuit" in metafunc.fixturenames:
