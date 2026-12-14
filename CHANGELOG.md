@@ -1,3 +1,35 @@
+## [0.22.0](https://github.com/Qiskit/samplomatic/tree/0.22.0) - 2026-12-14
+
+### Security
+
+- Replaced the `orjson` dependency with `meteorjson` due to an unpatched vulnerability. ([#429](https://github.com/Qiskit/samplomatic/issues/429))
+
+### Removed
+
+- Removed support for Python 3.10 following its end-of-life date. The minimum supported version is now Python 3.11. ([#409](https://github.com/Qiskit/samplomatic/issues/409))
+
+### Added
+
+- Added `count_unique_box_instructions` that returns a list of tuples of unique box instructions and their counts, similar to `find_unique_box_instructions`. ([#408](https://github.com/Qiskit/samplomatic/issues/408))
+- Added support for Python 3.14 and Python 3.15. ([#409](https://github.com/Qiskit/samplomatic/issues/409))
+
+### Changed
+
+- Changed the default value for the inject noise site for `generate_boxing_pass_manager`, `AddInjectNoise`, and `InjectNoise` from `"before"` to `"after"`. ([#403](https://github.com/Qiskit/samplomatic/issues/403))
+- `AddInjectNoise`, and hence `generate_boxing_pass_manager`, now always annotates boxes containing a measurement or a reset with the `"before"` inject noise site, regardless of the requested `site`. Virtual Paulis cannot travel leftward across a measurement or a reset, so an injection placed after the hard content of such a box was silently discarded on the qubits those instructions act on, while its sign was still reported. ([#409](https://github.com/Qiskit/samplomatic/issues/409))
+- When building the documentation locally, the output is written to `/docs/apidocs/`. ([#412](https://github.com/Qiskit/samplomatic/issues/412))
+- Changed the estimate of the maximum number of parameters required in a template circuit. Previously, input circuits that reused the same parameter in many expressions would not always satisfy the estimate, causing build errors. ([#419](https://github.com/Qiskit/samplomatic/issues/419))
+
+### Improved
+
+- Removed restrictions on twirling Clifford two-qubit gates on overlapping subsystems with `GroupMode.local_pauli` group mode.
+  Further, fractional gates twirled with `GroupMode.local_pauli` at Clifford angles are now twirled with `GroupMode.pauli`. ([#401](https://github.com/Qiskit/samplomatic/issues/401))
+
+### Fixed
+
+- Fixed an issue when using `GroupMode.local_pauli` on a box with a mix of Clifford and non-Clifford angles on a fractional entangler where the incorrect propagation node would be used for the Clifford angles. ([#410](https://github.com/Qiskit/samplomatic/issues/410))
+
+
 ## [0.21.0](https://github.com/Qiskit/samplomatic/tree/0.21.0) - 2026-08-25
 
 ### Added
