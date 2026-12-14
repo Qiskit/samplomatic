@@ -1,6 +1,6 @@
 # This code is a Qiskit project.
 #
-# (C) Copyright IBM 2025.
+# (C) Copyright IBM 2025, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -10,8 +10,8 @@
 # copyright notice, and modified files need to carry a notice indicating
 # that they have been altered from the originals.
 
+import meteorjson
 import numpy as np
-import orjson
 import pytest
 
 from samplomatic.distributions import HaarU2, UniformC1
@@ -29,7 +29,7 @@ from samplomatic.virtual_registers import PauliRegister, Z2Register
 def test_pauli_register_serializer_round_trip(ssv):
     register = PauliRegister(np.array([0, 1, 2], dtype=np.uint8).reshape(1, 3))
     data = PauliRegisterSerializer.serialize(register, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert register == TypeSerializer.deserialize(data)
 
 
@@ -37,7 +37,7 @@ def test_pauli_register_serializer_round_trip(ssv):
 def test_u2_register_serializer_round_trip(ssv, rng):
     register = HaarU2(5).sample(7, rng)
     data = U2RegisterSerializer.serialize(register, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert register == TypeSerializer.deserialize(data)
 
 
@@ -45,7 +45,7 @@ def test_u2_register_serializer_round_trip(ssv, rng):
 def test_z2_register_serializer_round_trip(ssv):
     register = Z2Register(np.array([[0, 0, 1], [1, 0, 1]], dtype=np.uint8))
     data = Z2RegisterSerializer.serialize(register, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert register == TypeSerializer.deserialize(data)
 
 
@@ -53,5 +53,5 @@ def test_z2_register_serializer_round_trip(ssv):
 def test_c1_register_serializer_round_trip(ssv, rng):
     register = UniformC1(13).sample(3, rng)
     data = C1RegisterSerializer.serialize(register, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert register == TypeSerializer.deserialize(data)

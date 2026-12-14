@@ -1,6 +1,6 @@
 # This code is a Qiskit project.
 #
-# (C) Copyright IBM 2025.
+# (C) Copyright IBM 2025, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -10,7 +10,7 @@
 # copyright notice, and modified files need to carry a notice indicating
 # that they have been altered from the originals.
 
-import orjson
+import meteorjson
 import pytest
 from qiskit.circuit import Parameter, ParameterVector
 
@@ -27,5 +27,5 @@ def test_change_basis_serializer_round_trip(ssv):
     table.append(sum(ParameterVector("p", 10)))
     table.append(Parameter("a") - Parameter("b"))
     data = ParameterExpressionTableSerializer.serialize(table, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert table == TypeSerializer.deserialize(data)

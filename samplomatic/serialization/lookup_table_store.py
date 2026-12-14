@@ -16,8 +16,8 @@ import contextlib
 import contextvars
 from collections.abc import Generator
 
+import meteorjson
 import numpy as np
-import orjson
 
 from .utils import array_from_json, array_to_json
 
@@ -81,7 +81,7 @@ class LookupTableStore:
             if array.dtype == np.dtype(np.intp):
                 array = array.astype(np.int64)
             serialized[key] = array_to_json(array)
-        return orjson.dumps(serialized).decode("utf-8")
+        return meteorjson.dumps(serialized).decode("utf-8")
 
     @classmethod
     def from_json(cls, data: str) -> "LookupTableStore":
@@ -94,7 +94,7 @@ class LookupTableStore:
             A :class:`LookupTableStore` populated with the deserialized arrays.
         """
         store = cls()
-        for key, array_json in orjson.loads(data).items():
+        for key, array_json in meteorjson.loads(data).items():
             store._store[key] = array_from_json(array_json)  # noqa: SLF001
         return store
 

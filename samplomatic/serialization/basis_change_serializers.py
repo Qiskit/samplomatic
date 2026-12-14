@@ -12,7 +12,7 @@
 
 """BasisChange Serializers"""
 
-import orjson
+import meteorjson
 
 from ..exceptions import DeserializationError, SerializationError
 from ..samplex.nodes.change_basis_node import BasisChange
@@ -54,7 +54,7 @@ class BasisChangeSerializer(TypeSerializer[BasisChange]):
                 raise SerializationError(f"Cannot serialize '{register_type}' in SSV 1.")
             return {
                 "alphabet": obj.alphabet,
-                "action": orjson.dumps(
+                "action": meteorjson.dumps(
                     {"type": register_type, "array": array_to_json(obj.action.virtual_gates)}
                 ).decode("utf-8"),
             }
@@ -63,7 +63,7 @@ class BasisChangeSerializer(TypeSerializer[BasisChange]):
         def deserialize(cls, data):
             return BasisChange(
                 data["alphabet"],
-                _virtual_register_from_json(orjson.loads(data["action"])),
+                _virtual_register_from_json(meteorjson.loads(data["action"])),
             )
 
     class SSV2(DataSerializer[BasisChange]):
@@ -78,12 +78,12 @@ class BasisChangeSerializer(TypeSerializer[BasisChange]):
             action = TypeSerializer.TYPE_ID_REGISTRY[type_id].serialize(obj.action, ssv)
             return {
                 "alphabet": obj.alphabet,
-                "action": orjson.dumps(action).decode("utf-8"),
+                "action": meteorjson.dumps(action).decode("utf-8"),
             }
 
         @classmethod
         def deserialize(cls, data):
             return BasisChange(
                 data["alphabet"],
-                TypeSerializer.deserialize(orjson.loads(data["action"])),
+                TypeSerializer.deserialize(meteorjson.loads(data["action"])),
             )

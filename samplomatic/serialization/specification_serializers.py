@@ -1,6 +1,6 @@
 # This code is a Qiskit project.
 #
-# (C) Copyright IBM 2025.
+# (C) Copyright IBM 2025, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -12,8 +12,8 @@
 
 """Specification Serializers"""
 
+import meteorjson
 import numpy as np
-import orjson
 
 from ..aliases import InterfaceName
 from ..tensor_interface import PauliLindbladMapSpecification, Specification, TensorSpecification
@@ -80,19 +80,19 @@ def serialize_specifications(data: dict[InterfaceName, Specification], ssv: int)
     out_dict = {}
     for name, spec in data.items():
         if isinstance(spec, TensorSpecification):
-            out_dict[name] = orjson.dumps(
+            out_dict[name] = meteorjson.dumps(
                 TensorSpecificationSerializer.serialize(spec, ssv=ssv)
             ).decode("utf-8")  # noqa: SLF001
         else:
-            out_dict[name] = orjson.dumps(
+            out_dict[name] = meteorjson.dumps(
                 PauliLindbladMapSpecificationSerializer.serialize(spec, ssv=ssv)
             ).decode("utf-8")  # noqa: SLF001
-    return orjson.dumps(out_dict).decode("utf-8")
+    return meteorjson.dumps(out_dict).decode("utf-8")
 
 
 def deserialize_specifications(data: str) -> dict[InterfaceName, Specification]:
-    outputs_raw = orjson.loads(data)
+    outputs_raw = meteorjson.loads(data)
     outputs = {}
     for name, output in outputs_raw.items():
-        outputs[name] = TypeSerializer.deserialize(orjson.loads(output))  # noqa: SLF001
+        outputs[name] = TypeSerializer.deserialize(meteorjson.loads(output))  # noqa: SLF001
     return outputs

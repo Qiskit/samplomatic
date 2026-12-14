@@ -12,7 +12,7 @@
 
 """Node Serializers"""
 
-import orjson
+import meteorjson
 
 from ..distributions import HaarU2, UniformPauli
 from ..exceptions import DeserializationError, SerializationError
@@ -58,7 +58,7 @@ class ChangeBasisNodeSerializer(TypeSerializer[ChangeBasisNode]):
             basis_change_ser = BasisChangeSerializer.serialize(obj._basis_change, ssv)  # noqa: SLF001
             return {
                 "register_name": obj._register_name,  # noqa: SLF001
-                "basis_change": orjson.dumps(basis_change_ser).decode("utf-8"),
+                "basis_change": meteorjson.dumps(basis_change_ser).decode("utf-8"),
                 "basis_ref": obj._basis_ref,  # noqa: SLF001
                 "num_subsystems": str(obj._num_subsystems),  # noqa: SLF001
             }
@@ -67,7 +67,7 @@ class ChangeBasisNodeSerializer(TypeSerializer[ChangeBasisNode]):
         def deserialize(cls, data):
             return ChangeBasisNode(
                 data["register_name"],
-                BasisChangeSerializer.deserialize(orjson.loads(data["basis_change"])),
+                BasisChangeSerializer.deserialize(meteorjson.loads(data["basis_change"])),
                 data["basis_ref"],
                 int(data["num_subsystems"]),
             )
@@ -80,7 +80,7 @@ class ChangeBasisNodeSerializer(TypeSerializer[ChangeBasisNode]):
             basis_change_ser = BasisChangeSerializer.serialize(obj._basis_change, ssv)  # noqa: SLF001
             return {
                 "register_name": obj._register_name,  # noqa: SLF001
-                "basis_change": orjson.dumps(basis_change_ser).decode("utf-8"),
+                "basis_change": meteorjson.dumps(basis_change_ser).decode("utf-8"),
                 "basis_ref": obj._basis_ref,  # noqa: SLF001
                 "num_subsystems": str(obj._num_subsystems),  # noqa: SLF001
             }
@@ -89,7 +89,7 @@ class ChangeBasisNodeSerializer(TypeSerializer[ChangeBasisNode]):
         def deserialize(cls, data):
             return ChangeBasisNode(
                 data["register_name"],
-                BasisChangeSerializer.deserialize(orjson.loads(data["basis_change"])),
+                BasisChangeSerializer.deserialize(meteorjson.loads(data["basis_change"])),
                 data["basis_ref"],
                 int(data["num_subsystems"]),
             )
@@ -190,12 +190,12 @@ class CombineRegistersNodeSerializer(TypeSerializer[CombineRegistersNode]):
                 "output_type": obj._output_type.value,  # noqa: SLF001
                 "output_register_name": obj._output_register_name,  # noqa: SLF001
                 "num_output_subsystems": str(obj._num_output_subsystems),  # noqa: SLF001
-                "operands": orjson.dumps(operands_dict).decode("utf-8"),
+                "operands": meteorjson.dumps(operands_dict).decode("utf-8"),
             }
 
         @classmethod
         def deserialize(cls, data):
-            raw_operands_dict = orjson.loads(data["operands"])
+            raw_operands_dict = meteorjson.loads(data["operands"])
             operands = {}
             for name, values in raw_operands_dict.items():
                 tuple_value = []
@@ -295,14 +295,14 @@ class LeftMultiplicationNodeSerializer(TypeSerializer[LeftMultiplicationNode]):
                 raise SerializationError(f"Cannot serialize virtual register of type {reg_type}.")
             operand = TypeSerializer.TYPE_ID_REGISTRY[type_id].serialize(obj._operand, ssv=ssv)  # noqa: SLF001
             return {
-                "operand": orjson.dumps(operand).decode("utf-8"),
+                "operand": meteorjson.dumps(operand).decode("utf-8"),
                 "register_name": obj._register_name,  # noqa: SLF001
             }
 
         @classmethod
         def deserialize(cls, data):
             return LeftMultiplicationNode(
-                TypeSerializer.deserialize(orjson.loads(data["operand"])),
+                TypeSerializer.deserialize(meteorjson.loads(data["operand"])),
                 data["register_name"],
             )
 
@@ -324,14 +324,14 @@ class RightMultiplicationNodeSerializer(TypeSerializer[RightMultiplicationNode])
                 raise SerializationError(f"Cannot serialize virtual register of type {reg_type}.")
             operand = TypeSerializer.TYPE_ID_REGISTRY[type_id].serialize(obj._operand, ssv=ssv)  # noqa: SLF001
             return {
-                "operand": orjson.dumps(operand).decode("utf-8"),
+                "operand": meteorjson.dumps(operand).decode("utf-8"),
                 "register_name": obj._register_name,  # noqa: SLF001
             }
 
         @classmethod
         def deserialize(cls, data):
             return RightMultiplicationNode(
-                TypeSerializer.deserialize(orjson.loads(data["operand"])),
+                TypeSerializer.deserialize(meteorjson.loads(data["operand"])),
                 data["register_name"],
             )
 
@@ -461,12 +461,12 @@ class TwirlSamplingNodeSerializer(TypeSerializer[TwirlSamplingNode]):
             return {
                 "lhs_register_name": obj._lhs_register_name,  # noqa: SLF001
                 "rhs_register_name": obj._rhs_register_name,  # noqa: SLF001
-                "distribution": orjson.dumps(distribution).decode("utf-8"),
+                "distribution": meteorjson.dumps(distribution).decode("utf-8"),
             }
 
         @classmethod
         def deserialize(cls, data):
-            distribution_dict = orjson.loads(data["distribution"])
+            distribution_dict = meteorjson.loads(data["distribution"])
             if distribution_dict["type"] == "haar_u2":
                 distribution = HaarU2(distribution_dict["num_subsystems"])
             else:
@@ -488,7 +488,7 @@ class TwirlSamplingNodeSerializer(TypeSerializer[TwirlSamplingNode]):
             return {
                 "lhs_register_name": obj._lhs_register_name,  # noqa: SLF001
                 "rhs_register_name": obj._rhs_register_name,  # noqa: SLF001
-                "distribution": orjson.dumps(dist).decode("utf-8"),
+                "distribution": meteorjson.dumps(dist).decode("utf-8"),
             }
 
         @classmethod
@@ -496,7 +496,7 @@ class TwirlSamplingNodeSerializer(TypeSerializer[TwirlSamplingNode]):
             return TwirlSamplingNode(
                 data["lhs_register_name"],
                 data["rhs_register_name"],
-                TypeSerializer.deserialize(orjson.loads(data["distribution"])),
+                TypeSerializer.deserialize(meteorjson.loads(data["distribution"])),
             )
 
 
@@ -515,7 +515,7 @@ class LeftU2ParametricMultiplicationNodeSerializer(
         def serialize(cls, obj, ssv):
             return {
                 "operand": obj._operand,  # noqa: SLF001
-                "param_indices": orjson.dumps(obj._param_idxs).decode("utf-8"),  # noqa: SLF001
+                "param_indices": meteorjson.dumps(obj._param_idxs).decode("utf-8"),  # noqa: SLF001
                 "register_name": obj._register_name,  # noqa: SLF001
             }
 
@@ -524,7 +524,7 @@ class LeftU2ParametricMultiplicationNodeSerializer(
             return LeftU2ParametricMultiplicationNode(
                 data["operand"],
                 data["register_name"],
-                orjson.loads(data["param_indices"]),
+                meteorjson.loads(data["param_indices"]),
             )
 
 
@@ -543,7 +543,7 @@ class RightU2ParametricMultiplicationNodeSerializer(
         def serialize(cls, obj, ssv):
             return {
                 "operand": obj._operand,  # noqa: SLF001
-                "param_indices": orjson.dumps(obj._param_idxs).decode("utf-8"),  # noqa: SLF001
+                "param_indices": meteorjson.dumps(obj._param_idxs).decode("utf-8"),  # noqa: SLF001
                 "register_name": obj._register_name,  # noqa: SLF001
             }
 
@@ -552,7 +552,7 @@ class RightU2ParametricMultiplicationNodeSerializer(
             return RightU2ParametricMultiplicationNode(
                 data["operand"],
                 data["register_name"],
-                orjson.loads(data["param_indices"]),
+                meteorjson.loads(data["param_indices"]),
             )
 
 
@@ -628,14 +628,14 @@ class DistributionSamplingNodeSerializer(TypeSerializer[DistributionSamplingNode
             dist = TypeSerializer.TYPE_ID_REGISTRY[type_id].serialize(obj._distribution, ssv)  # noqa: SLF001
             return {
                 "register_name": obj._register_name,  # noqa: SLF001
-                "distribution": orjson.dumps(dist).decode("utf-8"),
+                "distribution": meteorjson.dumps(dist).decode("utf-8"),
             }
 
         @classmethod
         def deserialize(cls, data):
             return DistributionSamplingNode(
                 data["register_name"],
-                TypeSerializer.deserialize(orjson.loads(data["distribution"])),
+                TypeSerializer.deserialize(meteorjson.loads(data["distribution"])),
             )
 
 
