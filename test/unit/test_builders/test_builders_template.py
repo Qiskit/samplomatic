@@ -14,10 +14,13 @@
 
 from qiskit.circuit import Parameter, QuantumCircuit
 from qiskit.circuit.classical.expr import Stretch
+from qiskit.quantum_info import Operator
 
-from samplomatic.annotations import Twirl
-from samplomatic.builders import pre_build
+from samplomatic.annotations import Tag, Twirl
+from samplomatic.builders import build, pre_build
 from samplomatic.builders.template_state import TemplateState, param_counter
+from samplomatic.transpiler import generate_boxing_pass_manager
+from samplomatic.utils import unbox
 
 
 class TestTemplateState:
@@ -146,6 +149,29 @@ class TestTemplateBuilder:
 
             for q0, q1 in zip(instr0.clbits, instr1.clbits):
                 assert circuit.find_bit(q0).index == template.find_bit(q1).index
+
+    def test_box_tag_only_annotation(self):
+        """Test building a box whose only annotation is ``Tag``, including via ``add_tags``."""
+        circuit = QuantumCircuit(2)
+        with circuit.box():
+            circuit.noop(0, 1)
+        circuit.cx(0, 1)
+
+        expected = Operator(unbox(circuit))
+        for add_tags in ("none", "unique_box", "unique_instance"):
+            boxed = generate_boxing_pass_manager(add_tags=add_tags).run(circuit)
+            template, samplex = build(boxed)
+            vals = samplex.sample(num_randomizations=5, rng=0)["parameter_values"]
+            assert all(
+                Operator(template.assign_parameters(row)).equiv(expected, atol=1e-5) for row in vals
+            )
+
+        tagged = QuantumCircuit(2)
+        with tagged.box([Tag("a")]):
+            tagged.cx(0, 1)
+        template, samplex = build(tagged)
+        assert samplex.num_parameters == 0
+        assert Operator(template).equiv(Operator(unbox(tagged)))
 
     def test_box_left_right(self):
         """Test putting the dressing on different sides of a box."""

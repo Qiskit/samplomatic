@@ -19,6 +19,7 @@ from samplomatic.annotations import (
     DressingMode,
     InjectLocalClifford,
     InjectNoise,
+    Tag,
     Twirl,
 )
 from samplomatic.builders.get_builder import (
@@ -28,6 +29,7 @@ from samplomatic.builders.get_builder import (
     inject_noise_parser,
     twirl_parser,
 )
+from samplomatic.builders.passthrough_builder import PassthroughBuilder
 from samplomatic.builders.specs import CollectionSpec, EmissionSpec
 from samplomatic.exceptions import BuildError
 from samplomatic.partition import QubitPartition
@@ -80,3 +82,10 @@ def test_inject_noise_parser_errors():
 
     with pytest.raises(BuildError, match="with noise reference 'my_noise'"):
         inject_noise_parser(InjectNoise(ref="other_ref"), collection, emission)
+
+
+def test_tag_only_box_returns_passthrough_builder():
+    """A box carrying only a ``Tag`` annotation has no dressing and uses ``PassthroughBuilder``."""
+    circuit = QuantumCircuit(2)
+    op = DAGOpNode(BoxOp(circuit, annotations=[Tag("a")]))
+    assert isinstance(get_builder(op, circuit.qubits), PassthroughBuilder)

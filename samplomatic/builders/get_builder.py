@@ -170,6 +170,8 @@ def get_builder(instr: DAGOpNode | None, qubits: Sequence[Qubit]) -> Builder:
     if emission.twirl_type in GATE_DEPENDENT_TWIRLING_GROUPS:
         _classify_gate_dependent_twirl(instr.op.body, emission)
 
+    if collection.dressing is None:
+        return PassthroughBuilder()
     if collection.dressing is DressingMode.LEFT:
         return LeftBoxBuilder(collection, emission)
     return RightBoxBuilder(collection, emission)
