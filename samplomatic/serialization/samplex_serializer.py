@@ -34,7 +34,7 @@ between package versions. The rules for updating the SSV are:
 
 from typing import TypedDict, cast, overload
 
-import orjson
+import meteorjson
 from rustworkx import PyDiGraph, node_link_json, parse_node_link_json
 
 from .._version import version as samplomatic_version
@@ -71,7 +71,7 @@ class HeaderV1(Header):
         return HeaderV1(
             ssv=str(ssv),
             samplomatic_version=samplomatic_version,
-            param_table=orjson.dumps(
+            param_table=meteorjson.dumps(
                 ParameterExpressionTableSerializer.serialize(samplex.param_table, ssv=ssv)
             ).decode("utf-8"),
             input_specification=serialize_specifications(samplex._input_specifications, ssv=ssv),  # noqa: SLF001
@@ -93,13 +93,13 @@ class HeaderV2(HeaderV1):
 def serialize_passthrough_params(data: tuple[list[int], list[int]] | None) -> str:
     if data is None:
         return "None"
-    return orjson.dumps([data[0], data[1]]).decode("utf-8")
+    return meteorjson.dumps([data[0], data[1]]).decode("utf-8")
 
 
 def deserialize_passthrough_params(data: str) -> tuple[list[int], list[int]] | None:
     if data == "None":
         return None
-    return tuple(orjson.loads(data))
+    return tuple(meteorjson.loads(data))
 
 
 @overload
@@ -157,7 +157,7 @@ def _samplex_from_graph(samplex_graph: PyDiGraph) -> Samplex:
 
     data = cast(HeaderV1, samplex_graph.attrs)
     samplex._param_table = ParameterExpressionTableSerializer.deserialize(  # noqa: SLF001
-        orjson.loads(data["param_table"])
+        meteorjson.loads(data["param_table"])
     )
     samplex._input_specifications = deserialize_specifications(data["input_specification"])  # noqa: SLF001
     samplex._output_specifications = deserialize_specifications(data["output_specification"])  # noqa: SLF001
@@ -178,7 +178,7 @@ def samplex_from_json(json_data: str) -> Samplex:
     Raises:
         SerializationError: If the SSV specified in the json string is unsupported.
     """
-    raw_attrs = orjson.loads(json_data).get("attrs", {})
+    raw_attrs = meteorjson.loads(json_data).get("attrs", {})
     ssv = int(raw_attrs.get("ssv", 1))
     if ssv >= 4:
         store = LookupTableStore.from_json(raw_attrs["lookup_tables"])

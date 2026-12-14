@@ -10,8 +10,8 @@
 # copyright notice, and modified files need to carry a notice indicating
 # that they have been altered from the originals.
 
+import meteorjson
 import numpy as np
-import orjson
 import pytest
 
 from samplomatic.distributions import BalancedUniformPauli, UniformLocalC1, UniformPauli
@@ -101,7 +101,7 @@ def test_pauli_past_clifford_ssv1_rejects_new_op_names(op_name):
 def test_change_basis_serializer_round_trip(basis_change, ssv):
     node = ChangeBasisNode("x", basis_change, "ref", 6)
     data = ChangeBasisNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -109,7 +109,7 @@ def test_change_basis_serializer_round_trip(basis_change, ssv):
 def test_collect_template_values_serializer_round_trip(ssv):
     node = CollectTemplateValues("values", [[0, 1, 3]], "x", VirtualType.U2, [2], RzSxSynth())
     data = CollectTemplateValuesSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -117,7 +117,7 @@ def test_collect_template_values_serializer_round_trip(ssv):
 def test_collect_z2_serializer_round_trip(ssv):
     node = CollectZ2ToOutputNode("reg", [0, 2], "out", [1, 3])
     data = CollectZ2ToOutputNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -126,7 +126,7 @@ def test_combine_registers_serializer_round_trip(ssv):
     operands = {"reg": [(0, 1), (0, 2), VirtualType.PAULI], "other": [(2,), (1,), VirtualType.U2]}
     node = CombineRegistersNode(VirtualType.U2, "larger_reg", 3, operands)
     data = CombineRegistersNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -134,7 +134,7 @@ def test_combine_registers_serializer_round_trip(ssv):
 def test_conversion_serializer_round_trip(ssv):
     node = ConversionNode("existing", VirtualType.PAULI, "new", VirtualType.U2, 5, True)
     data = ConversionNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -142,7 +142,7 @@ def test_conversion_serializer_round_trip(ssv):
 def test_inject_noise_serializer_round_trip(ssv):
     node = InjectNoiseNode("injection", "the_sign", "my_noise", 3)
     data = InjectNoiseNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -150,7 +150,7 @@ def test_inject_noise_serializer_round_trip(ssv):
 def test_left_multiplication_serializer_round_trip(ssv, rng):
     node = LeftMultiplicationNode(UniformPauli(5).sample(1, rng), "a")
     data = LeftMultiplicationNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -158,7 +158,7 @@ def test_left_multiplication_serializer_round_trip(ssv, rng):
 def test_right_multiplication_serializer_round_trip(ssv, rng):
     node = RightMultiplicationNode(UniformPauli(5).sample(1, rng), "a")
     data = RightMultiplicationNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -166,7 +166,7 @@ def test_right_multiplication_serializer_round_trip(ssv, rng):
 def test_pauli_past_clifford_serializer_round_trip(ssv, lookup_table_store):
     node = PauliPastCliffordNode("cx", "my_reg", [(0, 1), (4, 2)])
     data = PauliPastCliffordNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -175,7 +175,7 @@ def test_pauli_past_clifford_new_gate_names_ssv4(op_name, lookup_table_store):
     """New gate names (h, s, sx, sh, hs) serialize/deserialize correctly at SSV4."""
     node = PauliPastCliffordNode(op_name, "my_reg", [(0,), (1,), (2,)])
     data = PauliPastCliffordNodeSerializer.serialize(node, 4)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -183,7 +183,7 @@ def test_pauli_past_clifford_new_gate_names_ssv4(op_name, lookup_table_store):
 def test_slice_register_serializer_round_trip(ssv):
     node = SliceRegisterNode(VirtualType.PAULI, VirtualType.U2, "reg_in", "reg_out", [0, 1])
     data = SliceRegisterNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -191,21 +191,21 @@ def test_slice_register_serializer_round_trip(ssv):
 def test_twirl_sampling_serializer_round_trip(ssv):
     node = TwirlSamplingNode("lhs", "rhs", UniformPauli(10))
     data = TwirlSamplingNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
 def test_twirl_sampling_balanced_serializer_round_trip():
     node = TwirlSamplingNode("lhs", "rhs", BalancedUniformPauli(10))
     data = TwirlSamplingNodeSerializer.serialize(node, 3)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
 def test_twirl_sampling_local_c1_serializer_round_trip():
     node = TwirlSamplingNode("lhs", "rhs", UniformLocalC1(10, "cx"))
     data = TwirlSamplingNodeSerializer.serialize(node, 3)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -213,7 +213,7 @@ def test_twirl_sampling_local_c1_serializer_round_trip():
 def test_left_u2_multiplication_serializer_round_trip(ssv):
     node = LeftU2ParametricMultiplicationNode("rz", "a", [0, 1, 2])
     data = LeftU2ParametricMultiplicationNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -221,7 +221,7 @@ def test_left_u2_multiplication_serializer_round_trip(ssv):
 def test_right_u2_multiplication_serializer_round_trip(ssv):
     node = RightU2ParametricMultiplicationNode("rz", "a", [0, 1, 2])
     data = RightU2ParametricMultiplicationNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -229,7 +229,7 @@ def test_right_u2_multiplication_serializer_round_trip(ssv):
 def test_c1_past_clifford_serializer_round_trip(ssv, lookup_table_store):
     node = PropagateLocalC1Node("cx", "my_reg", [(0, 1), (4, 2)])
     data = PropagateLocalC1NodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -237,7 +237,7 @@ def test_c1_past_clifford_serializer_round_trip(ssv, lookup_table_store):
 def test_new_sampling_serializer_round_trip(ssv):
     node = DistributionSamplingNode("lhs", UniformPauli(10))
     data = DistributionSamplingNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 
@@ -251,14 +251,14 @@ def test_new_sampling_serializer_round_trip(ssv):
 def test_multiplication_node_ssv(node_type, serializer, rng):
     node = node_type(UniformPauli(5).sample(1, rng), "a")
     data = serializer.serialize(node, 2)
-    assert orjson.loads(data["operand"])["ssv"] == "2"
+    assert meteorjson.loads(data["operand"])["ssv"] == "2"
 
 
 @pytest.mark.parametrize("ssv", PropagateLocalPauliNodeSerializer.SSVS)
 def test_propagate_local_pauli_serializer_round_trip(ssv, lookup_table_store):
     node = PropagateLocalPauliNode("rzz", "my_reg", [(0, 1), (4, 2)])
     data = PropagateLocalPauliNodeSerializer.serialize(node, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert node == TypeSerializer.deserialize(data)
 
 

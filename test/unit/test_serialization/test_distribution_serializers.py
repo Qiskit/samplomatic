@@ -10,8 +10,8 @@
 # copyright notice, and modified files need to carry a notice indicating
 # that they have been altered from the originals.
 
+import meteorjson
 import numpy as np
-import orjson
 import pytest
 
 from samplomatic.distributions import (
@@ -46,7 +46,7 @@ def test_local_c1_distribution_rzz_error():
 def test_pauli_distribution_serializer_round_trip(ssv):
     distribution = UniformPauli(13)
     data = UniformPauliSerializer.serialize(distribution, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert distribution == TypeSerializer.deserialize(data)
 
 
@@ -54,7 +54,7 @@ def test_pauli_distribution_serializer_round_trip(ssv):
 def test_haar_u2_serializer_round_trip(ssv):
     distribution = HaarU2(13)
     data = HaarU2Serializer.serialize(distribution, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert distribution == TypeSerializer.deserialize(data)
 
 
@@ -62,7 +62,7 @@ def test_haar_u2_serializer_round_trip(ssv):
 def test_c1_distribution_serializer_round_trip(ssv):
     distribution = UniformC1(13)
     data = UniformC1Serializer.serialize(distribution, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert distribution == TypeSerializer.deserialize(data)
 
 
@@ -70,7 +70,7 @@ def test_c1_distribution_serializer_round_trip(ssv):
 def test_balanced_pauli_distribution_serializer_round_trip(ssv):
     distribution = BalancedUniformPauli(13)
     data = BalancedUniformPauliSerializer.serialize(distribution, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert distribution == TypeSerializer.deserialize(data)
 
 
@@ -78,7 +78,7 @@ def test_balanced_pauli_distribution_serializer_round_trip(ssv):
 def test_local_c1_distribution_serializer_round_trip(ssv, lookup_table_store):
     distribution = UniformLocalC1(12, "cx")
     data = UniformLocalC1Serializer.serialize(distribution, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert distribution == TypeSerializer.deserialize(data)
 
 
@@ -86,7 +86,7 @@ def test_local_c1_distribution_serializer_round_trip(ssv, lookup_table_store):
 def test_pauli_subset_distribution_serializer_round_trip(ssv):
     distribution = UniformPauliSubset(12, np.array([[0, 1, 2, 3]]))
     data = UniformPauliSubsetSerializer.serialize(distribution, ssv)
-    orjson.dumps(data)
+    meteorjson.dumps(data)
     assert distribution == TypeSerializer.deserialize(data)
 
 
