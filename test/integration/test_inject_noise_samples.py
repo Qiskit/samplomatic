@@ -13,12 +13,13 @@
 """Tests that twirling samples are produced correctly from static circuits with noise injection."""
 
 import numpy as np
+import pytest
 from qiskit.circuit import BoxOp, QuantumCircuit
 from qiskit.circuit.library import CXGate
 from qiskit.quantum_info import Operator, Pauli, PauliLindbladMap, average_gate_fidelity
 
 from samplomatic.annotations import InjectNoise, Twirl
-from samplomatic.builders import pre_build
+from samplomatic.builders import build, pre_build
 
 
 def make_circuits():
@@ -185,3 +186,51 @@ def test_sampling(circuit, expected, pauli_lindblad_maps, save_plot):
 
     assert len(counts) == len(expected)
     assert sum(counts.values()) == num_rand
+
+
+@pytest.mark.parametrize("pauli", ["IX", "IZ", "XI", "ZI"])
+@pytest.mark.parametrize(
+    "dressing,site,noise_idx",
+    [("left", "before", 1), ("left", "after", 3), ("right", "before", 0), ("right", "after", 2)],
+)
+def test_noise_position(dressing, site, noise_idx, pauli):
+    """Test that sampled errors are present, and on the correct side of the hard content.
+
+    The rate is negative, so that the sampled sign of a randomization is ``True`` if and only if
+    the error was sampled in that randomization. ``noise_idx`` is the number of gates in the body of
+    the noisy box that the error is expected to act after.
+    """
+    body = QuantumCircuit(2)
+    body.h(0)  # absorbed into a left dressing
+    body.cx(0, 1)
+    body.h(1)  # absorbed into a right dressing
+
+    noisy_box = BoxOp(
+        body, annotations=[Twirl(dressing=dressing), InjectNoise("my_noise", site=site)]
+    )
+    other_dressing = "right" if dressing == "left" else "left"
+    other_box = BoxOp(QuantumCircuit(2), annotations=[Twirl(dressing=other_dressing)])
+
+    circuit = QuantumCircuit(2)
+    for box in [noisy_box, other_box] if dressing == "left" else [other_box, noisy_box]:
+        circuit.append(box, [0, 1])
+
+    body_with_error = body.copy_empty_like()
+    for idx, gate in enumerate([*body.data, None]):
+        if idx == noise_idx:
+            body_with_error.append(Pauli(pauli), [0, 1])
+        if gate is not None:
+            body_with_error.append(gate)
+    expected = {False: Operator(body), True: Operator(body_with_error)}
+
+    template, samplex = build(circuit)
+    samplex_input = samplex.inputs().bind(
+        pauli_lindblad_maps={"my_noise": PauliLindbladMap.from_list([(pauli, -100.0)])}
+    )
+    samplex_output = samplex.sample(samplex_input, num_randomizations=50)
+
+    has_error = samplex_output["pauli_signs"][:, 0].tolist()
+    assert set(has_error) == {False, True}
+    for row, sign in zip(samplex_output["parameter_values"], has_error):
+        op = Operator(template.assign_parameters(row))
+        assert np.isclose(average_gate_fidelity(op, expected[sign]), 1)

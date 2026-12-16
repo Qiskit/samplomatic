@@ -850,7 +850,7 @@ class PreSamplex:
         subsystems = self.qubits_to_indices(qubits)
         node = PreInjectNoise(
             subsystems,
-            Direction.LEFT,
+            Direction.RIGHT,
             VirtualType.PAULI,
             noise_ref,
             modifier_ref,
