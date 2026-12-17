@@ -12,7 +12,7 @@
 
 """Test BoxBuilder for Templates"""
 
-from qiskit.circuit import Parameter, QuantumCircuit
+from qiskit.circuit import Parameter, ParameterVector, QuantumCircuit
 from qiskit.circuit.classical.expr import Stretch
 
 from samplomatic.annotations import Twirl
@@ -331,7 +331,7 @@ class TestParamCounter:
         for _ in range(num_params):
             circuit.rx(parameter, 0)
 
-        assert sum(param_counter(circuit)) == 6 * 3
+        assert sum(param_counter(circuit)) == num_params
 
     def test_boxes_and_parameters(self):
         circuit = QuantumCircuit(2)
@@ -341,5 +341,36 @@ class TestParamCounter:
             circuit.noop(1)
         circuit.rx(Parameter("c"), 0)
 
-        # three each for the rxs at the end, 5 parameters * 2 qubits for the box
-        assert list(param_counter(circuit)) == [3, 10, 3]
+        # one for each rx, 5 parameters * 2 qubits for the box
+        assert list(param_counter(circuit)) == [1, 10, 1, 1]
+
+    def test_gate_with_many_parameters(self):
+        circuit = QuantumCircuit(2)
+        circuit.cu(*ParameterVector("a", 4), 0, 1)
+        assert sum(param_counter(circuit)) == 4
+
+        template, _ = pre_build(circuit)
+        assert template.finalize().num_parameters == 4
+
+    def test_control_flow(self):
+        params = ParameterVector("a", 3)
+        circuit = QuantumCircuit(1, 1)
+        with circuit.if_test((circuit.clbits[0], 0)) as else_:
+            circuit.rx(params[0], 0)
+        with else_:
+            circuit.ry(params[1], 0)
+            circuit.rz(params[2], 0)
+        assert sum(param_counter(circuit)) == 3
+
+        template, _ = pre_build(circuit)
+        assert template.finalize().num_parameters == 3
+
+    def test_many_parameters_inside_box(self):
+        params = ParameterVector("a", 12)
+        circuit = QuantumCircuit(1)
+        with circuit.box():
+            for param in params:
+                circuit.rx(param, 0)
+
+        template, _ = pre_build(circuit)
+        assert template.finalize().num_parameters == 12
