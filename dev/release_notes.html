@@ -494,9 +494,53 @@
           <section id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2>0.21.0 - 2026-08-25<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>0.22.0 - 2026-12-14<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<section id="security">
+<h3>Security<a class="headerlink" href="#security" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Replaced the <code class="docutils literal notranslate"><span class="pre">orjson</span></code> dependency with <code class="docutils literal notranslate"><span class="pre">meteorjson</span></code> due to an unpatched vulnerability. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/429">#429</a>)</p></li>
+</ul>
+</section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Removed support for Python 3.10 following its end-of-life date. The minimum supported version is now Python 3.11. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/409">#409</a>)</p></li>
+</ul>
+</section>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">count_unique_box_instructions</span></code> that returns a list of tuples of unique box instructions and their counts, similar to <code class="docutils literal notranslate"><span class="pre">find_unique_box_instructions</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/408">#408</a>)</p></li>
+<li><p>Added support for Python 3.14 and Python 3.15. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/409">#409</a>)</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Changed the default value for the inject noise site for <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code>, <code class="docutils literal notranslate"><span class="pre">AddInjectNoise</span></code>, and <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> from <code class="docutils literal notranslate"><span class="pre">&quot;before&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;after&quot;</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/403">#403</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AddInjectNoise</span></code>, and hence <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code>, now always annotates boxes containing a measurement or a reset with the <code class="docutils literal notranslate"><span class="pre">&quot;before&quot;</span></code> inject noise site, regardless of the requested <code class="docutils literal notranslate"><span class="pre">site</span></code>. Virtual Paulis cannot travel leftward across a measurement or a reset, so an injection placed after the hard content of such a box was silently discarded on the qubits those instructions act on, while its sign was still reported. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/409">#409</a>)</p></li>
+<li><p>When building the documentation locally, the output is written to <code class="docutils literal notranslate"><span class="pre">/docs/apidocs/</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/412">#412</a>)</p></li>
+<li><p>Changed the estimate of the maximum number of parameters required in a template circuit. Previously, input circuits that reused the same parameter in many expressions would not always satisfy the estimate, causing build errors. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/419">#419</a>)</p></li>
+</ul>
+</section>
+<section id="improved">
+<h3>Improved<a class="headerlink" href="#improved" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Removed restrictions on twirling Clifford two-qubit gates on overlapping subsystems with <code class="docutils literal notranslate"><span class="pre">GroupMode.local_pauli</span></code> group mode.
+Further, fractional gates twirled with <code class="docutils literal notranslate"><span class="pre">GroupMode.local_pauli</span></code> at Clifford angles are now twirled with <code class="docutils literal notranslate"><span class="pre">GroupMode.pauli</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/401">#401</a>)</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Fixed an issue when using <code class="docutils literal notranslate"><span class="pre">GroupMode.local_pauli</span></code> on a box with a mix of Clifford and non-Clifford angles on a fractional entangler where the incorrect propagation node would be used for the Clifford angles. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/410">#410</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h2>0.21.0 - 2026-08-25<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">strategy</span></code> argument to <code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code> to determine how to to assign two-qubit gates to boxes, allowing for new strategies like <code class="docutils literal notranslate"><span class="pre">&quot;alap&quot;</span></code>. The default behavior has not changed and corresponds to the <code class="docutils literal notranslate"><span class="pre">&quot;asap&quot;</span></code> strategy.
 This can also be specified with the new <code class="docutils literal notranslate"><span class="pre">boxing_strategy</span></code> argument of <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/380">#380</a>)</p></li>
@@ -507,8 +551,8 @@ Added support for <code class="docutils literal notranslate"><span class="pre">r
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">samplomatic.quantum_program</span></code> module to store <code class="docutils literal notranslate"><span class="pre">QuantumProgram</span></code>, <code class="docutils literal notranslate"><span class="pre">QuantumProgramResults</span></code>, and all the related classes. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/396">#396</a>)</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<h3>Fixed<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a crash in <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code> when the input circuit contained inline
 <code class="docutils literal notranslate"><span class="pre">GlobalPhaseGate</span></code> (or other zero-bit) instructions. The <code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code> and
@@ -525,16 +569,16 @@ documented in the <code class="docutils literal notranslate"><span class="pre">b
 </ul>
 </section>
 </section>
-<section id="id2">
-<h2>0.20.0 - 2026-06-23<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h2>0.20.0 - 2026-06-23<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <section id="deprecated">
 <h3>Deprecated<a class="headerlink" href="#deprecated" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The default value for the inject noise site for the <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code>, <code class="docutils literal notranslate"><span class="pre">AddInjectNoise</span></code>, and <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> has been updated from <code class="docutils literal notranslate"><span class="pre">'before'</span></code> to <code class="docutils literal notranslate"><span class="pre">None</span></code>, which results in a future warning and sets the value to <code class="docutils literal notranslate"><span class="pre">'before'</span></code>. In a future release, the default will be updated to <code class="docutils literal notranslate"><span class="pre">'after'</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/372">#372</a>)</p></li>
 </ul>
 </section>
-<section id="id3">
-<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Added support for propagating Pauli twirls past single-qubit Clifford gates (<code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">sx</span></code>, <code class="docutils literal notranslate"><span class="pre">sdg</span></code>, <code class="docutils literal notranslate"><span class="pre">sxdg</span></code>, and compositions with <code class="docutils literal notranslate"><span class="pre">h</span></code>) and through single-qubit rotations (<code class="docutils literal notranslate"><span class="pre">rz</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">rx</span></code>) at Clifford angles when they appear between entangling gates inside a <code class="docutils literal notranslate"><span class="pre">Twirl</span></code> box. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/351">#351</a>)</p></li>
 <li><p>Exposed three primitives that together let consumers of <code class="docutils literal notranslate"><span class="pre">build()</span></code> evaluate deterministic template parameters (e.g., <code class="docutils literal notranslate"><span class="pre">RZZ</span></code> angles) without invoking <code class="docutils literal notranslate"><span class="pre">Samplex.sample</span></code>:</p>
@@ -549,38 +593,38 @@ documented in the <code class="docutils literal notranslate"><span class="pre">b
 <li><p>Added reset twirling. Rather than propagating virtual registers, a reset in a twirl‑annotated box discards them and instead samples and injects a new random phase following the reset. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/371">#371</a>)</p></li>
 </ul>
 </section>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Twirl emissions are now inserted at the easy-hard boundary of boxes with a <code class="docutils literal notranslate"><span class="pre">Twirl</span></code> annotation <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code> dressing when building.
 Previously, they were inserted after the content of the box. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/368">#368</a>)</p></li>
 </ul>
 </section>
-<section id="improved">
-<h3>Improved<a class="headerlink" href="#improved" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>Improved<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Measurement twirling is now implemented using virtual gate propagation. A virtual Pauli is propagated past a measure by discarding its <code class="docutils literal notranslate"><span class="pre">z</span></code> component, while propagating its <code class="docutils literal notranslate"><span class="pre">x</span></code> component and recording it as a bit flip. Previously, measurement twirling was implemented by collecting bit flips associated with virtual gates exclusively in the right hand side of a left-dressed box. The new approach allows for more flexible measurement twirling, e.g., sequential measurements of the same qubit to different clbits in the same box and measurement twirling in right-dressed boxes. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/369">#369</a>)</p></li>
 <li><p>Removed the restriction of having a single entangler type when using <code class="docutils literal notranslate"><span class="pre">Group.local_c1</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/370">#370</a>)</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>Fixed<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed an issue when using <code class="docutils literal notranslate"><span class="pre">GroupMode.local_pauli</span></code> twirling where the fallback for Clifford gates to the Pauli group would not trigger when a fractional gate was also present. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/370">#370</a>)</p></li>
 <li><p>Fixed a bug where untwirled measurements in annotated boxes did not block leftwards virtual gate propagation. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/373">#373</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id5">
-<h2>0.19.0 - 2026-05-19<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<section id="removed">
-<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h2>0.19.0 - 2026-05-19<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<section id="id11">
+<h3>Removed<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed the warn-on-import about beta versions. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/353">#353</a>)</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id12">
+<h3>Added<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added support for <code class="docutils literal notranslate"><span class="pre">delay</span></code> instructions inside of <code class="docutils literal notranslate"><span class="pre">utils.BoxKey</span></code> objects. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/350">#350</a>)</p></li>
 <li><p>Added Pauli twirling for <code class="docutils literal notranslate"><span class="pre">rzz</span></code> instructions for non-zero Clifford angles. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/356">#356</a>)</p></li>
@@ -589,61 +633,61 @@ Added the <code class="docutils literal notranslate"><span class="pre">local_pau
 Added the <code class="docutils literal notranslate"><span class="pre">phase</span></code> group mode that samples uniformly from Paulis I and Z. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/357">#357</a>)</p></li>
 </ul>
 </section>
-<section id="id7">
-<h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Changed<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Increased the SSV from 3 to 4. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/357">#357</a>)</p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>Fixed<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Fixed<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a per-sample sign error in samplex sampling that occurred when an <code class="docutils literal notranslate"><span class="pre">InjectLocalClifford</span></code>-annotated box body contained multiple parallel multi-qubit gates (e.g. <code class="docutils literal notranslate"><span class="pre">cz(0,1)</span></code> and <code class="docutils literal notranslate"><span class="pre">cz(2,3)</span></code> in the same box). The parallel-propagate merge optimization in <code class="docutils literal notranslate"><span class="pre">PreSamplex</span></code> re-created the merged node with a fresh high graph index, which caused the lowered <code class="docutils literal notranslate"><span class="pre">CombineRegistersNode</span></code> to receive its operands in the wrong order and silently apply the basis-change Clifford in the wrong position of the matrix product. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/356">#356</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id9">
-<h2>0.18.0 - 2026-04-09<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
-<section id="id10">
-<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h2>0.18.0 - 2026-04-09<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<section id="id16">
+<h3>Added<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">add_tags</span></code> option to :func:<code class="docutils literal notranslate"><span class="pre">~samplomatic.transpiler.generate_boxing_pass_manager</span></code> and the :class:<code class="docutils literal notranslate"><span class="pre">~samplomatic.transpiler.passes.AddTags</span></code> transpiler pass. When enabled, a :class:<code class="docutils literal notranslate"><span class="pre">~samplomatic.annotations.Tag</span></code> annotation is automatically added to every box. Two modes are supported: <code class="docutils literal notranslate"><span class="pre">'unique_box'</span></code> assigns the same hash-based ref to structurally equivalent boxes, and <code class="docutils literal notranslate"><span class="pre">'unique_instance'</span></code> assigns a unique incrementing ref (<code class="docutils literal notranslate"><span class="pre">t0</span></code>, <code class="docutils literal notranslate"><span class="pre">t1</span></code>, …) to every box in the circuit. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/342">#342</a>)</p></li>
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">debug</span></code> option to <code class="docutils literal notranslate"><span class="pre">build()</span></code> that populates debug/trace information on samplex nodes, enabling users to trace nodes back to their originating box annotations. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/345">#345</a>)</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">map_annotations()</span></code>, <code class="docutils literal notranslate"><span class="pre">strip_annotations()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter_annotations()</span></code>, <code class="docutils literal notranslate"><span class="pre">extend_annotations()</span></code>, and <code class="docutils literal notranslate"><span class="pre">replace_annotations()</span></code> utilities to <code class="docutils literal notranslate"><span class="pre">samplomtic.utils</span></code> for modifying annotations on existing circuits. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/347">#347</a>)</p></li>
 </ul>
 </section>
-<section id="id11">
-<h3>Improved<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Improved<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Improved the two synthesizers <code class="docutils literal notranslate"><span class="pre">RzRxSynth</span></code> and <code class="docutils literal notranslate"><span class="pre">RzSxSynth</span></code> to always generate Clifford angles when given a U2 gate that is Clifford. It is only possible to end up with non-Clifford angles when the gate being synthesized is a Z rotation, or a pi-gate of some angle. Either case leads to a degree of freedom in how to distribute the angle between the first and last RZ gate of the synthesis. This was fixed by enforcing the last angle be 0 in both cases. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/341">#341</a>)</p></li>
 </ul>
 </section>
-<section id="id12">
-<h3>Fixed<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">samplomatic.utils.default_normalize_annotations()</span></code> to also keep <code class="docutils literal notranslate"><span class="pre">Tag</span></code> annotations, in addition to <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> and <code class="docutils literal notranslate"><span class="pre">Twirl</span></code> annotations. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/343">#343</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id13">
-<h2>0.17.1 - 2026-03-16<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
-<section id="id14">
-<h3>Fixed<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h2>0.17.1 - 2026-03-16<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+<section id="id20">
+<h3>Fixed<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a serialization issue with <code class="docutils literal notranslate"><span class="pre">LeftMultiplicationNode</span></code> and <code class="docutils literal notranslate"><span class="pre">RightMultiplicationNode</span></code> where the current SSV was used when serializing the operand, causing backwards compatibility issues. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/337">#337</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id15">
-<h2>0.17.0 - 2026-03-12<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
-<section id="id16">
-<h3>Removed<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id21">
+<h2>0.17.0 - 2026-03-12<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
+<section id="id22">
+<h3>Removed<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed <code class="docutils literal notranslate"><span class="pre">TWIRLING_GROUPS</span></code> and <code class="docutils literal notranslate"><span class="pre">GroupLiteral</span></code> from <code class="docutils literal notranslate"><span class="pre">annotations</span></code> in favor of <code class="docutils literal notranslate"><span class="pre">GroupMode</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/300">#300</a>)</p></li>
 </ul>
 </section>
-<section id="id17">
-<h3>Added<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<section id="id23">
+<h3>Added<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">BalancedUniformPauli</span></code> distribution that ensures the same number of X/Y and I/Z are chosen on each qubit. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/264">#264</a>)</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">GroupMode</span></code> enum to configure the twirling distribution on <code class="docutils literal notranslate"><span class="pre">Twirl</span></code> annotations. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/300">#300</a>)</p></li>
@@ -659,8 +703,8 @@ The same mechanism is used to include the <code class="docutils literal notransl
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">DistributionSamplingNode</span></code> that samples from any distribution and places the result into a register. This differs from <code class="docutils literal notranslate"><span class="pre">TwirlSamplingNode</span></code> in that we do not instantiate a sample and inverse-sample pair, just a sample. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/334">#334</a>)</p></li>
 </ul>
 </section>
-<section id="id18">
-<h3>Changed<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<section id="id24">
+<h3>Changed<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Increased the default SSV from <code class="docutils literal notranslate"><span class="pre">2</span></code> to <code class="docutils literal notranslate"><span class="pre">3</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/336">#336</a>)</p></li>
 <li><p>Changed <code class="docutils literal notranslate"><span class="pre">Twirl.group</span></code> parameter to accept <code class="docutils literal notranslate"><span class="pre">GroupMode</span></code> values instead of <code class="docutils literal notranslate"><span class="pre">VirtualType</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/300">#300</a>)</p></li>
@@ -669,34 +713,34 @@ The same mechanism is used to include the <code class="docutils literal notransl
 <li><p>SSV 3 serializes <code class="docutils literal notranslate"><span class="pre">Distribution</span></code>s using dedicated serializers. Previously, they were specified ad-hoc by the serializer of <code class="docutils literal notranslate"><span class="pre">TwirlSamplingNode</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/332">#332</a>)</p></li>
 </ul>
 </section>
-<section id="id19">
-<h3>Improved<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<section id="id25">
+<h3>Improved<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Updated noise injection to use the new and improved  method. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/304">#304</a>)</p></li>
 <li><p>Reduced the number of <code class="docutils literal notranslate"><span class="pre">SliceRegisterNode</span></code>s that <code class="docutils literal notranslate"><span class="pre">build()</span></code> puts into samplexes by eliminating those slices that act trivially on their inputs. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/311">#311</a>)</p></li>
 </ul>
 </section>
-<section id="id20">
-<h3>Fixed<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
+<section id="id26">
+<h3>Fixed<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed an issue where unsupported virtual types could be serialized for SSV 1. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/315">#315</a>)</p></li>
 <li><p>Made <code class="docutils literal notranslate"><span class="pre">BoxKey</span></code> hashing deterministic across Python processes by using SHA-256 instead of the built-in <code class="docutils literal notranslate"><span class="pre">hash()</span></code>, which is randomized by <code class="docutils literal notranslate"><span class="pre">PYTHONHASHSEED</span></code>. This caused <code class="docutils literal notranslate"><span class="pre">AddInjectNoise</span></code> to generate different <code class="docutils literal notranslate"><span class="pre">ref</span></code> names for identical boxes across runs, since it derived short hash keys from <code class="docutils literal notranslate"><span class="pre">BoxKey.__hash__</span></code>. Also fixed a bug in <code class="docutils literal notranslate"><span class="pre">AddInjectNoise._get_ref()</span></code> where the computed ref was not being cached correctly. It is expected that these bugs were only visible when this pass was being run in parallel by the qiskit pass manager. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/322">#322</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id21">
-<h2>0.16.1 - 2026-01-22<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
-<section id="id22">
-<h3>Fixed<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
+<section id="id27">
+<h2>0.16.1 - 2026-01-22<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
+<section id="id28">
+<h3>Fixed<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed handling of building of <code class="docutils literal notranslate"><span class="pre">BoxOp</span></code>s appended directly to a <code class="docutils literal notranslate"><span class="pre">qiskit.QuantumCircuit</span></code>. This fixes issues where the <code class="docutils literal notranslate"><span class="pre">BoxOp.body.qubits</span></code> are different than those on the containing circuit, and ensures arguments on a <code class="docutils literal notranslate"><span class="pre">Samplex</span></code> are in the correct order. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/297">#297</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id23">
-<h2>0.16.0 - 2026-01-19<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
-<section id="id24">
-<h3>Added<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<section id="id29">
+<h2>0.16.0 - 2026-01-19<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
+<section id="id30">
+<h3>Added<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">InjectNoise.site</span></code> attribute to specify whether the noise should be injected before or after the hard content of a dressed box.
 Added the <code class="docutils literal notranslate"><span class="pre">inject_noise_site</span></code> argument to the <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code> function to specify where noise should be injected. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/280">#280</a>)</p></li>
@@ -704,49 +748,49 @@ Added the <code class="docutils literal notranslate"><span class="pre">inject_no
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">num_bytes</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">Specification</span></code>, <code class="docutils literal notranslate"><span class="pre">TensorSpecification</span></code>, and <code class="docutils literal notranslate"><span class="pre">PauliLindbladMapSpecification</span></code>, and the <code class="docutils literal notranslate"><span class="pre">num_bytes()</span></code> method to <code class="docutils literal notranslate"><span class="pre">TensorInterface</span></code>, to estimate memory usage for interface data. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/289">#289</a>)</p></li>
 </ul>
 </section>
-<section id="id25">
-<h3>Changed<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<section id="id31">
+<h3>Changed<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The constructor of the <code class="docutils literal notranslate"><span class="pre">GroupMeasIntoBoxes</span></code> transpiler pass now only accepts keyword arguments. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/284">#284</a>)</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">ChangeBasis</span></code> annotation now accepts <code class="docutils literal notranslate"><span class="pre">dressing</span></code> and <code class="docutils literal notranslate"><span class="pre">mode</span></code> as independent arguments. Peviously, a <code class="docutils literal notranslate"><span class="pre">mode</span></code> of <code class="docutils literal notranslate"><span class="pre">prepare</span></code> would result in a <code class="docutils literal notranslate"><span class="pre">right</span></code> dressing, while a <code class="docutils literal notranslate"><span class="pre">measure</span></code> would result in a <code class="docutils literal notranslate"><span class="pre">left</span></code> dressing. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/285">#285</a>)</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">AddInjectNoise</span></code> pass now generates references based on the hash of a box’s <code class="docutils literal notranslate"><span class="pre">BoxKey</span></code>, resulting in the same reference from run to run of the pass. Additionally, it increments individual modifier references starting from <code class="docutils literal notranslate"><span class="pre">0</span></code> in each run. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/291">#291</a>)</p></li>
 </ul>
 </section>
-<section id="id26">
-<h3>Fixed<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
+<section id="id32">
+<h3>Fixed<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed imports to not assume that the <code class="docutils literal notranslate"><span class="pre">typing</span></code> subpackage exists in the <code class="docutils literal notranslate"><span class="pre">numpy</span></code> namespace; the line <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">numpy;</span> <span class="pre">numpy.typing</span></code> fails in some environments, whereas <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">numpy.typing;</span> <span class="pre">numpy.typing</span></code> always succeeds under the current version restrictions. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/286">#286</a>)</p></li>
 <li><p>Fixed a bug where parametric gates with fixed parameters outside of boxes caused building to fail. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/294">#294</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id27">
-<h2>0.15.0 - 2025-12-15<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
-<section id="id28">
-<h3>Added<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
+<section id="id33">
+<h2>0.15.0 - 2025-12-15<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h2>
+<section id="id34">
+<h3>Added<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">TemplateState.finalize</span></code> and <code class="docutils literal notranslate"><span class="pre">TemplateState.qubits</span></code> methods to facilitate constructing the template circuit as a <code class="docutils literal notranslate"><span class="pre">qiskit.dagcircuit.DAGCircuit</span></code> during the <code class="docutils literal notranslate"><span class="pre">build</span></code> process. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/270">#270</a>)</p></li>
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">Builder.yield_from_dag</span></code> method. This method provides an iteration order such that all of the easy gates and hard gates will be yielded topologically in two separate groups separated by a sentinel, defining the easy-hard boundary of a dressed box. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/273">#273</a>)</p></li>
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">InjectLocalClifford</span></code> annotation. This annotation allows for the specification of single-qubit Clifford frame changes at <code class="docutils literal notranslate"><span class="pre">Samplex.sample</span></code> time by adding a <code class="docutils literal notranslate"><span class="pre">local_clifford.ref</span></code> argument to its inputs. The input expects an integer array following the same convention as the <code class="docutils literal notranslate"><span class="pre">C1Register</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/275">#275</a>)</p></li>
 </ul>
 </section>
-<section id="id29">
-<h3>Changed<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
+<section id="id35">
+<h3>Changed<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">pre_build</span></code> function now constructs the template as a <code class="docutils literal notranslate"><span class="pre">qiskit.dagcircuit.DAGCircuit</span></code> as opposed to a <code class="docutils literal notranslate"><span class="pre">qiskit.QuantumCircuit</span></code>. Methods on <code class="docutils literal notranslate"><span class="pre">BoxBuilder</span></code>, <code class="docutils literal notranslate"><span class="pre">PassthroughBuilder</span></code>, <code class="docutils literal notranslate"><span class="pre">PreSamplex</span></code>, and <code class="docutils literal notranslate"><span class="pre">TemplateState</span></code> that previously had <code class="docutils literal notranslate"><span class="pre">qiskit.circuit.CircuitInstruction</span></code> in their signature now have <code class="docutils literal notranslate"><span class="pre">qiskit.dagcircuit.DAGOpNode</span></code> instead. The signature of the <code class="docutils literal notranslate"><span class="pre">build</span></code> function has not changed, but now calls the <code class="docutils literal notranslate"><span class="pre">TemplateState.finalize</span></code> method to construct the <code class="docutils literal notranslate"><span class="pre">qiskit.QuantumCircuit</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/270">#270</a>)</p></li>
 </ul>
 </section>
-<section id="id30">
-<h3>Fixed<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
+<section id="id36">
+<h3>Fixed<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed the samplex serializer to encode all information in the header at the specified SSV, rather than encoding some of it at the most recent SSV irrespective of the specified version. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/276">#276</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id31">
-<h2>0.14.0 - 2025-12-09<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
-<section id="id32">
-<h3>Removed<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h3>
+<section id="id37">
+<h2>0.14.0 - 2025-12-09<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h2>
+<section id="id38">
+<h3>Removed<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed the <code class="docutils literal notranslate"><span class="pre">VirtualRegister.to_json_dict</span></code> and the <code class="docutils literal notranslate"><span class="pre">virtual_register_from_json</span></code> function. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/223">#223</a>)</p></li>
 <li><p>Removed support for Python 3.9 following its end-of-life date. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/244">#244</a>)</p></li>
@@ -754,14 +798,14 @@ Added the <code class="docutils literal notranslate"><span class="pre">inject_no
 <li><p><em>Temporarily</em> removed support for <code class="docutils literal notranslate"><span class="pre">IfElseOp</span></code> instructions inside of boxes—we are in the middle of refactoring this to make it more general, but we cannot wait for it to be complete to make a new release. Please refrain from upgrading if this breaks your workflow, and apologies.</p></li>
 </ul>
 </section>
-<section id="id33">
-<h3>Deprecated<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
+<section id="id39">
+<h3>Deprecated<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Deprecated boolean values for the <code class="docutils literal notranslate"><span class="pre">remove_barriers</span></code> argument of <code class="docutils literal notranslate"><span class="pre">samplomatic.transpiler.generate_boxing_pass_manager</span></code>. Now, the four options are <code class="docutils literal notranslate"><span class="pre">'immediately'</span></code>, <code class="docutils literal notranslate"><span class="pre">'finally,</span></code>, <code class="docutils literal notranslate"><span class="pre">'after_stratification'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'never'</span></code>, where <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> are equivalent to the first and last string values, respectively. The default value is <code class="docutils literal notranslate"><span class="pre">'after_stratification'</span></code> which is a change in behavior, but should be a better choice in most cases. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/238">#238</a>)</p></li>
 </ul>
 </section>
-<section id="id34">
-<h3>Added<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
+<section id="id40">
+<h3>Added<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added SSV <code class="docutils literal notranslate"><span class="pre">2</span></code> serializers for <code class="docutils literal notranslate"><span class="pre">BasisChange</span></code> and <code class="docutils literal notranslate"><span class="pre">ChangeBasisNode</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/223">#223</a>)</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">C1Register</span></code>, a virtual register of single-qubit Cliffords, and the <code class="docutils literal notranslate"><span class="pre">UniformC1</span></code> distribution.</p></li>
@@ -769,8 +813,8 @@ Added the <code class="docutils literal notranslate"><span class="pre">inject_no
 <li><p>Added support to <code class="docutils literal notranslate"><span class="pre">samplomatic.utils.get_annotation</span></code> for specifying multiple annotation types. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/237">#237</a>)</p></li>
 </ul>
 </section>
-<section id="id35">
-<h3>Changed<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
+<section id="id41">
+<h3>Changed<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Increased the default SSV from <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/224">#224</a>)</p></li>
 <li><p>Changed the scope of the transpiler passes <code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code>, <code class="docutils literal notranslate"><span class="pre">GroupMeasIntoBoxes</span></code>, and <code class="docutils literal notranslate"><span class="pre">AddTerminalRightDressedBoxes</span></code>. Formerly, all three of these passes were responsible for discovering single-qubit gates in the input circuit and moving them into newly created boxes. Now, to simplify their implementations and make the pass manager more modular, these three passes no longer have this responsibility, which has instead been delegated to the new pass <code class="docutils literal notranslate"><span class="pre">AbsorbSingleQubitGates</span></code>. In particular, <code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code> and  <code class="docutils literal notranslate"><span class="pre">GroupMeasIntoBoxes</span></code> are now responsible only for inserting new left-dressed boxes populated only with entangling and measurement instructions. Similarly, <code class="docutils literal notranslate"><span class="pre">AddTerminalRightDressedBoxes</span></code> inserts empty right-dressed boxes boxes. The <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code> function has been updated to include <code class="docutils literal notranslate"><span class="pre">AbsorbSingleQubitGates</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/237">#237</a>)</p></li>
@@ -781,27 +825,27 @@ Added the <code class="docutils literal notranslate"><span class="pre">inject_no
 </ul>
 </section>
 </section>
-<section id="id36">
-<h2>0.13.0 - 2025-11-06<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
-<section id="id37">
-<h3>Changed<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
+<section id="id42">
+<h2>0.13.0 - 2025-11-06<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h2>
+<section id="id43">
+<h3>Changed<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>A samplex built with <code class="docutils literal notranslate"><span class="pre">build</span></code> always returns <code class="docutils literal notranslate"><span class="pre">parameter_values</span></code> as an output. If it does not
 generate parameter values, the <code class="docutils literal notranslate"><span class="pre">parameter_values</span></code> will have shape <code class="docutils literal notranslate"><span class="pre">(&quot;num_randomizations&quot;,</span> <span class="pre">0)</span></code>.
 Previously, <code class="docutils literal notranslate"><span class="pre">parameter_values</span></code> would not be included in its outputs. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/225">#225</a>)</p></li>
 </ul>
 </section>
-<section id="id38">
-<h3>Fixed<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
+<section id="id44">
+<h3>Fixed<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug where the slicing indices of <code class="docutils literal notranslate"><span class="pre">SliceRegisterNodes</span></code> were wrong, causing circuits with non-standard ordering to sample incorrectly (particularly with <code class="docutils literal notranslate"><span class="pre">merge_parallel_pre_propagate_nodes</span></code> enabled). (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/229">#229</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id39">
-<h2>0.12.0 - 2025-11-03<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h2>
-<section id="id40">
-<h3>Added<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
+<section id="id45">
+<h2>0.12.0 - 2025-11-03<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h2>
+<section id="id46">
+<h3>Added<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added a new serialization versioning system, the Samplex Serialization Version (SSV), that decouples the
 serialization version from the package version. The current version is stored in <code class="docutils literal notranslate"><span class="pre">samplomatic.ssv.SSV</span></code>.
@@ -811,8 +855,8 @@ See the <code class="docutils literal notranslate"><span class="pre">samplomatic
 inheriting from <code class="docutils literal notranslate"><span class="pre">Serializable</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/216">#216</a>)</p></li>
 </ul>
 </section>
-<section id="id41">
-<h3>Changed<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h3>
+<section id="id47">
+<h3>Changed<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The samplex serialization functions <code class="docutils literal notranslate"><span class="pre">samplex_to_json</span></code> and <code class="docutils literal notranslate"><span class="pre">samplex_from_json</span></code> were moved to the
 <code class="docutils literal notranslate"><span class="pre">samplomatic.serialization</span></code> module. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/216">#216</a>)</p></li>
@@ -822,16 +866,16 @@ the object. (<a class="reference external" href="https://github.com/Qiskit/sampl
 </ul>
 </section>
 </section>
-<section id="id42">
-<h2>0.11.0 - 2025-10-28<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h2>
-<section id="id43">
-<h3>Added<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h3>
+<section id="id48">
+<h2>0.11.0 - 2025-10-28<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
+<section id="id49">
+<h3>Added<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the ability to provide inputs to <code class="docutils literal notranslate"><span class="pre">Samplex.sample()</span></code> as arbitrary mappings. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/186">#186</a>)</p></li>
 </ul>
 </section>
-<section id="id44">
-<h3>Changed<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
+<section id="id50">
+<h3>Changed<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Changed the serialization format of <code class="docutils literal notranslate"><span class="pre">qiskit.circuit.ParameterExpression</span></code>s within the samplex serializer. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/185">#185</a>)</p></li>
 <li><p>Negated the convention for what boolean outputs mean when sampling Pauli Lindblad maps with negative
@@ -843,40 +887,40 @@ the boolean written by this node to implement basic PEC, the sign used to correc
 should be <code class="docutils literal notranslate"><span class="pre">(-1)**bool_value</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/188">#188</a>)</p></li>
 </ul>
 </section>
-<section id="id45">
-<h3>Fixed<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h3>
+<section id="id51">
+<h3>Fixed<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug that prevented <code class="docutils literal notranslate"><span class="pre">qiskit.circuit.ParameterExpression</span></code>s from being decoded when present in a samplex’ expression table. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/185">#185</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id46">
-<h2>0.10.1 - 2025-10-22<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h2>
-<section id="id47">
-<h3>Fixed<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
+<section id="id52">
+<h2>0.10.1 - 2025-10-22<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h2>
+<section id="id53">
+<h3>Fixed<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug where the <code class="docutils literal notranslate"><span class="pre">build()</span></code> process was mishandling an optimization step in the case the base circuit contains multiple <code class="docutils literal notranslate"><span class="pre">rx</span></code> (or <code class="docutils literal notranslate"><span class="pre">rz</span></code>) gates in the same layer with distinct bound numeric values (e.g. <code class="docutils literal notranslate"><span class="pre">circuit.rx(0.123,</span> <span class="pre">0)</span></code>). (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/179">#179</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id48">
-<h2>0.10.0 - 2025-10-20<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
-<section id="id49">
-<h3>Removed<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
+<section id="id54">
+<h2>0.10.0 - 2025-10-20<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h2>
+<section id="id55">
+<h3>Removed<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed the <code class="docutils literal notranslate"><span class="pre">NoiseModelRequirement</span></code> class and the associated method <code class="docutils literal notranslate"><span class="pre">Samplex.add_noise_requirement()</span></code> and attribute <code class="docutils literal notranslate"><span class="pre">Samplex.noise_requirements</span></code>. Instead, all noise model requirements are integrated into <code class="docutils literal notranslate"><span class="pre">Samplex.inputs()</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/164">#164</a>)</p></li>
 <li><p>Removed <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface.ValueType</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/164">#164</a>)</p></li>
 </ul>
 </section>
-<section id="id50">
-<h3>Added<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
+<section id="id56">
+<h3>Added<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added a new subclass <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface.PauliLindbladNoiseSpecification</span></code> of <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface.Specification</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/164">#164</a>)</p></li>
 <li><p>Added the concept of <code class="docutils literal notranslate"><span class="pre">free_dimensions</span></code> to <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_inteface.Specification</span></code>, which comes with assocated methods and attributes. A free dimension is a string name of an integer quantity whose value is not known until values have been bound to the specification in a <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface.TensorInterface</span></code>, and all free dimensions with the same name in the interface need to have a consistent value or an error will be raised during binding. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/164">#164</a>)</p></li>
 </ul>
 </section>
-<section id="id51">
-<h3>Changed<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
+<section id="id57">
+<h3>Changed<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Throughout the library, the terms noise map and noise model have been replaced with the more descriptive Pauli Lindblad map. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/126">#126</a>)</p></li>
 <li><p>Replace <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager</span></code>’s argument <code class="docutils literal notranslate"><span class="pre">enable_measure</span></code> with <code class="docutils literal notranslate"><span class="pre">enable_measures</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/153">#153</a>)</p></li>
@@ -889,8 +933,8 @@ should be <code class="docutils literal notranslate"><span class="pre">(-1)**boo
 <li><p>Renamed string literal option for from <code class="docutils literal notranslate"><span class="pre">&quot;basis_transform&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;change_basis&quot;</span></code> in both <code class="docutils literal notranslate"><span class="pre">samplomatic.transpiler.generate_boxing_pass_manager</span></code> and <code class="docutils literal notranslate"><span class="pre">samplomatic.transpiler.passes.GroupMeasIntoBoxes</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/172">#172</a>)</p></li>
 </ul>
 </section>
-<section id="id52">
-<h3>Fixed<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h3>
+<section id="id58">
+<h3>Fixed<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Made <code class="docutils literal notranslate"><span class="pre">TwirlingStrategyLiteral</span></code> consistent with <code class="docutils literal notranslate"><span class="pre">TwirlingStrategy</span></code> enum by replacing <code class="docutils literal notranslate"><span class="pre">active-circuit</span></code> with <code class="docutils literal notranslate"><span class="pre">active_circuit</span></code> and <code class="docutils literal notranslate"><span class="pre">active-accum</span></code> and <code class="docutils literal notranslate"><span class="pre">active_accum</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/156">#156</a>)</p></li>
 <li><p>Fixed the basis changing gates for <code class="docutils literal notranslate"><span class="pre">ChangeBasisNode</span></code> for Pauli Y. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/161">#161</a>)</p></li>
@@ -898,63 +942,63 @@ should be <code class="docutils literal notranslate"><span class="pre">(-1)**boo
 </ul>
 </section>
 </section>
-<section id="id53">
-<h2>0.9.0 - 2025-09-30<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h2>
-<section id="id54">
-<h3>Added<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h3>
+<section id="id59">
+<h2>0.9.0 - 2025-09-30<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h2>
+<section id="id60">
+<h3>Added<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">targets</span></code> input to the <code class="docutils literal notranslate"><span class="pre">AddInjectNoise</span></code> pass to specify boxes to add an <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotation to.</p></li>
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">inject_noise_targets</span></code> input to <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code> to trigger this ability in the boxing transpiler. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/143">#143</a>)</p></li>
 <li><p>Added a warning at import time about the beta status of this project. The warning should only be raised once per version, see <code class="docutils literal notranslate"><span class="pre">CONTRIBUTING.md</span></code> for details. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/132">#132</a>)</p></li>
 </ul>
 </section>
-<section id="id55">
-<h3>Changed<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
+<section id="id61">
+<h3>Changed<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed <code class="docutils literal notranslate"><span class="pre">NoiseInjectionStrategy.NONE</span></code> as it is now redundant with one of the supported values for <code class="docutils literal notranslate"><span class="pre">AddInjectNoise.targets</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/143">#143</a>)</p></li>
 </ul>
 </section>
-<section id="id56">
-<h3>Fixed<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
+<section id="id62">
+<h3>Fixed<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug where <code class="docutils literal notranslate"><span class="pre">Samplex.__str__()</span></code> would raise an error for samplexes that require a noise model. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/124">#124</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id57">
-<h2>0.8.0 - 2025-09-22<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h2>
-<section id="id58">
-<h3>Added<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
+<section id="id63">
+<h2>0.8.0 - 2025-09-22<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h2>
+<section id="id64">
+<h3>Added<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">add_twirling</span></code>, <code class="docutils literal notranslate"><span class="pre">add_basis_transform</span></code>, and <code class="docutils literal notranslate"><span class="pre">prefix_ref</span></code> arguments to <code class="docutils literal notranslate"><span class="pre">GroupMeasIntoBoxes</span></code> to allow specifying what annotations should be placed on the boxes containing measurements.
 Added <code class="docutils literal notranslate"><span class="pre">measure_annotations</span></code> argument to the boxing passmanager to allow specifying what annotations should be placed on the boxes containing measurements. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/96">#96</a>)</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">InlineBoxes</span></code> pass to inline every box in the input circuit, replacing it with its content. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/123">#123</a>)</p></li>
 </ul>
 </section>
-<section id="id59">
-<h3>Changed<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h3>
+<section id="id65">
+<h3>Changed<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Changed the minimal supported Python version to 3.9. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/119">#119</a>)</p></li>
 <li><p>Changed <code class="docutils literal notranslate"><span class="pre">parameter_values</span></code> output type of <code class="docutils literal notranslate"><span class="pre">Samplex.sample</span></code> from <code class="docutils literal notranslate"><span class="pre">np.float64</span></code> to <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/120">#120</a>)</p></li>
 </ul>
 </section>
-<section id="id60">
-<h3>Fixed<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
+<section id="id66">
+<h3>Fixed<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug where <code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code> would group gates in a suboptimal way (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/110">#110</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id61">
-<h2>0.7.0 - 2025-09-15<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h2>
-<section id="id62">
-<h3>Removed<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h3>
+<section id="id67">
+<h2>0.7.0 - 2025-09-15<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h2>
+<section id="id68">
+<h3>Removed<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed the <code class="docutils literal notranslate"><span class="pre">PauliRegister.from_paulis</span></code> method. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/14">#14</a>)</p></li>
 </ul>
 </section>
-<section id="id63">
-<h3>Added<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h3>
+<section id="id69">
+<h3>Added<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added a <code class="docutils literal notranslate"><span class="pre">width</span></code> argument to <code class="docutils literal notranslate"><span class="pre">TensorInterface.describe()</span></code> for text wrapping, and added this description to <code class="docutils literal notranslate"><span class="pre">Samplex.__str__()</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/104">#104</a>)</p></li>
 <li><p>Added a <code class="docutils literal notranslate"><span class="pre">NoiseModelRequirement</span></code> class that describes a noise model required by a <code class="docutils literal notranslate"><span class="pre">Samplex</span></code> at sample time.
@@ -962,8 +1006,8 @@ Added a <code class="docutils literal notranslate"><span class="pre">Samplex.noi
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> and <code class="docutils literal notranslate"><span class="pre">BasisTransform</span></code> to the top-level module, allowing, for example, <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">samplomatic</span> <span class="pre">import</span> <span class="pre">InjectNoise,</span> <span class="pre">BasisTransform</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/117">#117</a>)</p></li>
 </ul>
 </section>
-<section id="id64">
-<h3>Changed<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h3>
+<section id="id70">
+<h3>Changed<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Measurement flips are now returned with shape <code class="docutils literal notranslate"><span class="pre">(num_randomizations,</span> <span class="pre">1,</span> <span class="pre">num_qubits)</span></code> to facilitate processing against a shots axis.
 Previously, they would be returned as <code class="docutils literal notranslate"><span class="pre">(num_randomizations,</span> <span class="pre">num_qubits)</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/105">#105</a>)</p></li>
@@ -973,74 +1017,74 @@ This change is reflected in <code class="docutils literal notranslate"><span cla
 The returned <code class="docutils literal notranslate"><span class="pre">TensorInterface</span></code> object then contains the bound <code class="docutils literal notranslate"><span class="pre">QubitSparsePauliList</span></code>s, as well as <code class="docutils literal notranslate"><span class="pre">TensorSpecification</span></code>s for the rates, the scale, and the local scales. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/112">#112</a>)</p></li>
 </ul>
 </section>
-<section id="id65">
-<h3>Fixed<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
+<section id="id71">
+<h3>Fixed<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Samplex.sample</span></code> arguments corresponding to <code class="docutils literal notranslate"><span class="pre">BasisTransform</span></code> and <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotations are indexed in physical qubit order, in other words, the order of the qubits in the outer-most circuit, restricted to those used by the box.
 Previously, they followed the order of <code class="docutils literal notranslate"><span class="pre">CircuitInstruction.qubits</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/116">#116</a>)</p></li>
 </ul>
 </section>
-<section id="id66">
-<h3>Improved<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h3>
+<section id="id72">
+<h3>Improved<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">ParameterExpressionTable.evaluate</span></code> method now uses <code class="docutils literal notranslate"><span class="pre">ParameterExpression.bind_all</span></code> to increase performance. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/13">#13</a>)</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">InjectNoise.sample</span></code> now uses the <code class="docutils literal notranslate"><span class="pre">QubitSparsePauliList.to_dense_array</span></code> method for increased performance. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/14">#14</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id67">
-<h2>0.6.0 - 2025-09-03<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h2>
-<section id="id68">
-<h3>Added<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h3>
+<section id="id73">
+<h2>0.6.0 - 2025-09-03<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h2>
+<section id="id74">
+<h3>Added<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added an <code class="docutils literal notranslate"><span class="pre">optional</span></code> field to <code class="docutils literal notranslate"><span class="pre">Specification</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/94">#94</a>)</p></li>
 </ul>
 </section>
-<section id="id69">
-<h3>Changed<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
+<section id="id75">
+<h3>Changed<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Modified <code class="docutils literal notranslate"><span class="pre">undress_box</span></code> so that if the input box contains no <code class="docutils literal notranslate"><span class="pre">Twirl</span></code> annotation, it returns a copy of the box rather than the box itself. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/98">#98</a>)</p></li>
 </ul>
 </section>
-<section id="id70">
-<h3>Fixed<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
+<section id="id76">
+<h3>Fixed<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug where the <code class="docutils literal notranslate"><span class="pre">modifier_ref</span></code>s of <code class="docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotations were not being added to a samplex. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/94">#94</a>)</p></li>
 <li><p>Fixed a bug with imports for <code class="docutils literal notranslate"><span class="pre">numpy</span></code> versions older than <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/99">#99</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id71">
-<h2>0.5.0 - 2025-08-26<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h2>
-<section id="id72">
-<h3>Added<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h3>
+<section id="id77">
+<h2>0.5.0 - 2025-08-26<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h2>
+<section id="id78">
+<h3>Added<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added new boolean option <code class="docutils literal notranslate"><span class="pre">remove_barriers</span></code> to <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code> that adds the <code class="docutils literal notranslate"><span class="pre">RemoveBarriers</span></code> pass to the returned pass manager when true. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/88">#88</a>)</p></li>
 </ul>
 </section>
-<section id="id73">
-<h3>Changed<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h3>
+<section id="id79">
+<h3>Changed<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The pass manager returned by <code class="docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code> now removes all pre-existing barriers, by default. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/88">#88</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id74">
-<h2>0.4.0 - 2025-08-26<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h2>
-<section id="id75">
-<h3>Added<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
+<section id="id80">
+<h2>0.4.0 - 2025-08-26<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h2>
+<section id="id81">
+<h3>Added<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added support for measurements after twirled measurements. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/82">#82</a>)</p></li>
 </ul>
 </section>
-<section id="id76">
-<h3>Changed<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h3>
+<section id="id82">
+<h3>Changed<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Moved <code class="docutils literal notranslate"><span class="pre">num_randomizations</span></code> back to a kwarg of <code class="docutils literal notranslate"><span class="pre">Samplex.sample()</span></code>. This has flip-flopped a couple of times as we optimize workflow. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/84">#84</a>)</p></li>
 </ul>
 </section>
-<section id="id77">
-<h3>Fixed<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h3>
+<section id="id83">
+<h3>Fixed<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed a bug in <code class="docutils literal notranslate"><span class="pre">TensorInterface.__getitem__</span></code> for non-string inputs where it was incorrectly attempting to slice arrays whose shape did not match the full broadcasted shape of the interface. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/83">#83</a>)</p></li>
 <li><p>Fixed serialization of <code class="docutils literal notranslate"><span class="pre">Samplex</span></code> by including the passthrough parameters field.
@@ -1048,38 +1092,38 @@ Previously, this would result in inconsistent output parameter values when sampl
 </ul>
 </section>
 </section>
-<section id="id78">
-<h2>0.3.0 - 2025-08-22<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h2>
-<section id="id79">
-<h3>Removed<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h3>
+<section id="id84">
+<h2>0.3.0 - 2025-08-22<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h2>
+<section id="id85">
+<h3>Removed<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Removed <code class="docutils literal notranslate"><span class="pre">samplomatic.samplex.interfaces.SamplexInput</span></code>, just use <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface.TensorInterface</span></code> instead. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/79">#79</a>)</p></li>
 </ul>
 </section>
-<section id="id80">
-<h3>Added<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h3>
+<section id="id86">
+<h3>Added<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">broadcastable</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">TensorSpecification</span></code>, with the behaviour that all broadcastable tensor values given to a <code class="docutils literal notranslate"><span class="pre">TensorInterface</span></code> are allowed to be mutually broadcastable. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/79">#79</a>)</p></li>
 </ul>
 </section>
-<section id="id81">
-<h3>Changed<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h3>
+<section id="id87">
+<h3>Changed<a class="headerlink" href="#id87" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Measurement bit-flips included in the output of <code class="docutils literal notranslate"><span class="pre">Samplex.sample</span></code> are now stored per classical register rather than a single array, for example, the former single entry <code class="docutils literal notranslate"><span class="pre">&quot;measurement_flips&quot;</span></code> will now be two entries <code class="docutils literal notranslate"><span class="pre">&quot;measurement_flips.alpha&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;measurement_flips.beta&quot;</span></code> if the underlying circuit has two classical registers named <code class="docutils literal notranslate"><span class="pre">&quot;alpha&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;beta&quot;</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/78">#78</a>)</p></li>
 <li><p>Renamed and moved <code class="docutils literal notranslate"><span class="pre">samplomatic.samplex.interfaces.Interface</span></code> to <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface.TensorInterface</span></code>. Likewise moved <code class="docutils literal notranslate"><span class="pre">Specification</span></code> and <code class="docutils literal notranslate"><span class="pre">TensorSpecification</span></code> to <code class="docutils literal notranslate"><span class="pre">samplomatic.tensor_interface</span></code>. Changed <code class="docutils literal notranslate"><span class="pre">Samplex.inputs()</span></code> to return a <code class="docutils literal notranslate"><span class="pre">TensorSpecification</span></code>, populated with what used to be the defaults of <code class="docutils literal notranslate"><span class="pre">SamplexInput</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/79">#79</a>)</p></li>
 </ul>
 </section>
 </section>
-<section id="id82">
-<h2>0.2.0 - 2025-08-20<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h2>
-<section id="id83">
-<h3>Added<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
+<section id="id88">
+<h2>0.2.0 - 2025-08-20<a class="headerlink" href="#id88" title="Link to this heading">¶</a></h2>
+<section id="id89">
+<h3>Added<a class="headerlink" href="#id89" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added the <code class="docutils literal notranslate"><span class="pre">Samplex.inputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">Samplex.outputs()</span></code> methods to query the required inputs and promised outputs of <code class="docutils literal notranslate"><span class="pre">Samplex.sample()</span></code>. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/75">#75</a>)</p></li>
 </ul>
 </section>
-<section id="id84">
-<h3>Changed<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h3>
+<section id="id90">
+<h3>Changed<a class="headerlink" href="#id90" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Renamed the parameter <code class="docutils literal notranslate"><span class="pre">size</span></code> to <code class="docutils literal notranslate"><span class="pre">num_randomizations</span></code> in the <code class="docutils literal notranslate"><span class="pre">Samplex.sample()</span></code> method. (<a class="reference external" href="https://github.com/Qiskit/samplomatic/issues/69">#69</a>)</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">build()</span></code> function now calls <code class="docutils literal notranslate"><span class="pre">Samplex.finalize()</span></code> so that it does not need to be called afterwards manually.
@@ -1089,10 +1133,10 @@ This object can be constructed with the new <code class="docutils literal notran
 </ul>
 </section>
 </section>
-<section id="id85">
-<h2>0.1.0 - 2025-08-15<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h2>
-<section id="id86">
-<h3>Added<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h3>
+<section id="id91">
+<h2>0.1.0 - 2025-08-15<a class="headerlink" href="#id91" title="Link to this heading">¶</a></h2>
+<section id="id92">
+<h3>Added<a class="headerlink" href="#id92" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Initial population of the library with features, including:</p>
 <ul>
@@ -1143,7 +1187,7 @@ describe certain types of basic Pauli randomization and noise injection</p></li>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/14</div>
+              Last updated on 2026/12/17</div>
           </div>
           <div class="right-details">
             
@@ -1165,144 +1209,153 @@ describe certain types of basic Pauli randomization and noise injection</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Release Notes</a><ul>
-<li><a class="reference internal" href="#id1">0.21.0 - 2026-08-25</a><ul>
+<li><a class="reference internal" href="#id1">0.22.0 - 2026-12-14</a><ul>
+<li><a class="reference internal" href="#security">Security</a></li>
+<li><a class="reference internal" href="#removed">Removed</a></li>
 <li><a class="reference internal" href="#added">Added</a></li>
+<li><a class="reference internal" href="#changed">Changed</a></li>
+<li><a class="reference internal" href="#improved">Improved</a></li>
 <li><a class="reference internal" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">0.20.0 - 2026-06-23</a><ul>
-<li><a class="reference internal" href="#deprecated">Deprecated</a></li>
+<li><a class="reference internal" href="#id2">0.21.0 - 2026-08-25</a><ul>
 <li><a class="reference internal" href="#id3">Added</a></li>
-<li><a class="reference internal" href="#changed">Changed</a></li>
-<li><a class="reference internal" href="#improved">Improved</a></li>
 <li><a class="reference internal" href="#id4">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id5">0.19.0 - 2026-05-19</a><ul>
-<li><a class="reference internal" href="#removed">Removed</a></li>
+<li><a class="reference internal" href="#id5">0.20.0 - 2026-06-23</a><ul>
+<li><a class="reference internal" href="#deprecated">Deprecated</a></li>
 <li><a class="reference internal" href="#id6">Added</a></li>
 <li><a class="reference internal" href="#id7">Changed</a></li>
-<li><a class="reference internal" href="#id8">Fixed</a></li>
+<li><a class="reference internal" href="#id8">Improved</a></li>
+<li><a class="reference internal" href="#id9">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id9">0.18.0 - 2026-04-09</a><ul>
-<li><a class="reference internal" href="#id10">Added</a></li>
-<li><a class="reference internal" href="#id11">Improved</a></li>
-<li><a class="reference internal" href="#id12">Fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id13">0.17.1 - 2026-03-16</a><ul>
+<li><a class="reference internal" href="#id10">0.19.0 - 2026-05-19</a><ul>
+<li><a class="reference internal" href="#id11">Removed</a></li>
+<li><a class="reference internal" href="#id12">Added</a></li>
+<li><a class="reference internal" href="#id13">Changed</a></li>
 <li><a class="reference internal" href="#id14">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id15">0.17.0 - 2026-03-12</a><ul>
-<li><a class="reference internal" href="#id16">Removed</a></li>
-<li><a class="reference internal" href="#id17">Added</a></li>
-<li><a class="reference internal" href="#id18">Changed</a></li>
-<li><a class="reference internal" href="#id19">Improved</a></li>
+<li><a class="reference internal" href="#id15">0.18.0 - 2026-04-09</a><ul>
+<li><a class="reference internal" href="#id16">Added</a></li>
+<li><a class="reference internal" href="#id17">Improved</a></li>
+<li><a class="reference internal" href="#id18">Fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id19">0.17.1 - 2026-03-16</a><ul>
 <li><a class="reference internal" href="#id20">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id21">0.16.1 - 2026-01-22</a><ul>
-<li><a class="reference internal" href="#id22">Fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id23">0.16.0 - 2026-01-19</a><ul>
-<li><a class="reference internal" href="#id24">Added</a></li>
-<li><a class="reference internal" href="#id25">Changed</a></li>
+<li><a class="reference internal" href="#id21">0.17.0 - 2026-03-12</a><ul>
+<li><a class="reference internal" href="#id22">Removed</a></li>
+<li><a class="reference internal" href="#id23">Added</a></li>
+<li><a class="reference internal" href="#id24">Changed</a></li>
+<li><a class="reference internal" href="#id25">Improved</a></li>
 <li><a class="reference internal" href="#id26">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id27">0.15.0 - 2025-12-15</a><ul>
-<li><a class="reference internal" href="#id28">Added</a></li>
-<li><a class="reference internal" href="#id29">Changed</a></li>
-<li><a class="reference internal" href="#id30">Fixed</a></li>
+<li><a class="reference internal" href="#id27">0.16.1 - 2026-01-22</a><ul>
+<li><a class="reference internal" href="#id28">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id31">0.14.0 - 2025-12-09</a><ul>
-<li><a class="reference internal" href="#id32">Removed</a></li>
-<li><a class="reference internal" href="#id33">Deprecated</a></li>
+<li><a class="reference internal" href="#id29">0.16.0 - 2026-01-19</a><ul>
+<li><a class="reference internal" href="#id30">Added</a></li>
+<li><a class="reference internal" href="#id31">Changed</a></li>
+<li><a class="reference internal" href="#id32">Fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id33">0.15.0 - 2025-12-15</a><ul>
 <li><a class="reference internal" href="#id34">Added</a></li>
 <li><a class="reference internal" href="#id35">Changed</a></li>
+<li><a class="reference internal" href="#id36">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id36">0.13.0 - 2025-11-06</a><ul>
-<li><a class="reference internal" href="#id37">Changed</a></li>
-<li><a class="reference internal" href="#id38">Fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id39">0.12.0 - 2025-11-03</a><ul>
+<li><a class="reference internal" href="#id37">0.14.0 - 2025-12-09</a><ul>
+<li><a class="reference internal" href="#id38">Removed</a></li>
+<li><a class="reference internal" href="#id39">Deprecated</a></li>
 <li><a class="reference internal" href="#id40">Added</a></li>
 <li><a class="reference internal" href="#id41">Changed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id42">0.11.0 - 2025-10-28</a><ul>
-<li><a class="reference internal" href="#id43">Added</a></li>
-<li><a class="reference internal" href="#id44">Changed</a></li>
-<li><a class="reference internal" href="#id45">Fixed</a></li>
+<li><a class="reference internal" href="#id42">0.13.0 - 2025-11-06</a><ul>
+<li><a class="reference internal" href="#id43">Changed</a></li>
+<li><a class="reference internal" href="#id44">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id46">0.10.1 - 2025-10-22</a><ul>
-<li><a class="reference internal" href="#id47">Fixed</a></li>
+<li><a class="reference internal" href="#id45">0.12.0 - 2025-11-03</a><ul>
+<li><a class="reference internal" href="#id46">Added</a></li>
+<li><a class="reference internal" href="#id47">Changed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id48">0.10.0 - 2025-10-20</a><ul>
-<li><a class="reference internal" href="#id49">Removed</a></li>
-<li><a class="reference internal" href="#id50">Added</a></li>
-<li><a class="reference internal" href="#id51">Changed</a></li>
-<li><a class="reference internal" href="#id52">Fixed</a></li>
+<li><a class="reference internal" href="#id48">0.11.0 - 2025-10-28</a><ul>
+<li><a class="reference internal" href="#id49">Added</a></li>
+<li><a class="reference internal" href="#id50">Changed</a></li>
+<li><a class="reference internal" href="#id51">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id53">0.9.0 - 2025-09-30</a><ul>
-<li><a class="reference internal" href="#id54">Added</a></li>
-<li><a class="reference internal" href="#id55">Changed</a></li>
-<li><a class="reference internal" href="#id56">Fixed</a></li>
+<li><a class="reference internal" href="#id52">0.10.1 - 2025-10-22</a><ul>
+<li><a class="reference internal" href="#id53">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id57">0.8.0 - 2025-09-22</a><ul>
-<li><a class="reference internal" href="#id58">Added</a></li>
-<li><a class="reference internal" href="#id59">Changed</a></li>
-<li><a class="reference internal" href="#id60">Fixed</a></li>
+<li><a class="reference internal" href="#id54">0.10.0 - 2025-10-20</a><ul>
+<li><a class="reference internal" href="#id55">Removed</a></li>
+<li><a class="reference internal" href="#id56">Added</a></li>
+<li><a class="reference internal" href="#id57">Changed</a></li>
+<li><a class="reference internal" href="#id58">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id61">0.7.0 - 2025-09-15</a><ul>
-<li><a class="reference internal" href="#id62">Removed</a></li>
-<li><a class="reference internal" href="#id63">Added</a></li>
-<li><a class="reference internal" href="#id64">Changed</a></li>
-<li><a class="reference internal" href="#id65">Fixed</a></li>
-<li><a class="reference internal" href="#id66">Improved</a></li>
+<li><a class="reference internal" href="#id59">0.9.0 - 2025-09-30</a><ul>
+<li><a class="reference internal" href="#id60">Added</a></li>
+<li><a class="reference internal" href="#id61">Changed</a></li>
+<li><a class="reference internal" href="#id62">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id67">0.6.0 - 2025-09-03</a><ul>
-<li><a class="reference internal" href="#id68">Added</a></li>
-<li><a class="reference internal" href="#id69">Changed</a></li>
-<li><a class="reference internal" href="#id70">Fixed</a></li>
+<li><a class="reference internal" href="#id63">0.8.0 - 2025-09-22</a><ul>
+<li><a class="reference internal" href="#id64">Added</a></li>
+<li><a class="reference internal" href="#id65">Changed</a></li>
+<li><a class="reference internal" href="#id66">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id71">0.5.0 - 2025-08-26</a><ul>
-<li><a class="reference internal" href="#id72">Added</a></li>
-<li><a class="reference internal" href="#id73">Changed</a></li>
+<li><a class="reference internal" href="#id67">0.7.0 - 2025-09-15</a><ul>
+<li><a class="reference internal" href="#id68">Removed</a></li>
+<li><a class="reference internal" href="#id69">Added</a></li>
+<li><a class="reference internal" href="#id70">Changed</a></li>
+<li><a class="reference internal" href="#id71">Fixed</a></li>
+<li><a class="reference internal" href="#id72">Improved</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id74">0.4.0 - 2025-08-26</a><ul>
-<li><a class="reference internal" href="#id75">Added</a></li>
-<li><a class="reference internal" href="#id76">Changed</a></li>
-<li><a class="reference internal" href="#id77">Fixed</a></li>
+<li><a class="reference internal" href="#id73">0.6.0 - 2025-09-03</a><ul>
+<li><a class="reference internal" href="#id74">Added</a></li>
+<li><a class="reference internal" href="#id75">Changed</a></li>
+<li><a class="reference internal" href="#id76">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id78">0.3.0 - 2025-08-22</a><ul>
-<li><a class="reference internal" href="#id79">Removed</a></li>
-<li><a class="reference internal" href="#id80">Added</a></li>
-<li><a class="reference internal" href="#id81">Changed</a></li>
+<li><a class="reference internal" href="#id77">0.5.0 - 2025-08-26</a><ul>
+<li><a class="reference internal" href="#id78">Added</a></li>
+<li><a class="reference internal" href="#id79">Changed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id82">0.2.0 - 2025-08-20</a><ul>
-<li><a class="reference internal" href="#id83">Added</a></li>
-<li><a class="reference internal" href="#id84">Changed</a></li>
+<li><a class="reference internal" href="#id80">0.4.0 - 2025-08-26</a><ul>
+<li><a class="reference internal" href="#id81">Added</a></li>
+<li><a class="reference internal" href="#id82">Changed</a></li>
+<li><a class="reference internal" href="#id83">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id85">0.1.0 - 2025-08-15</a><ul>
+<li><a class="reference internal" href="#id84">0.3.0 - 2025-08-22</a><ul>
+<li><a class="reference internal" href="#id85">Removed</a></li>
 <li><a class="reference internal" href="#id86">Added</a></li>
+<li><a class="reference internal" href="#id87">Changed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id88">0.2.0 - 2025-08-20</a><ul>
+<li><a class="reference internal" href="#id89">Added</a></li>
+<li><a class="reference internal" href="#id90">Changed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id91">0.1.0 - 2025-08-15</a><ul>
+<li><a class="reference internal" href="#id92">Added</a></li>
 </ul>
 </li>
 </ul>
