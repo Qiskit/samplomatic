@@ -3,10 +3,10 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Samplex Inputs and Outputs" href="samplex_io.html" /><link rel="prev" title="Dressed boxes" href="dressed_boxes.html" />
+<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Samplex inputs and outputs" href="samplex_io.html" /><link rel="prev" title="Dressed boxes" href="dressed_boxes.html" />
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2024.08.06 -->
-        <title>Transpiler - samplomatic 0.21.0</title>
+        <title>Transpiler - samplomatic 0.22.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=354aac6f" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=8ff9dcb6" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">samplomatic 0.21.0</div></a>
+      <a href="../index.html"><div class="brand">samplomatic 0.22.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
     <img class="sidebar-logo only-dark" src="../_static/img/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">samplomatic 0.21.0</span>
+  <span class="sidebar-brand-text">samplomatic 0.22.0</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -200,234 +200,211 @@
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Documentation home</a></li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Guides</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of Guides</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="dressed_boxes.html">Dressed boxes</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Transpiler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="samplex_io.html">Samplex Inputs and Outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samplex_io.html">Samplex inputs and outputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="debug_tracing.html">Debugging and Tracing</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/auto/samplomatic.build.html">samplomatic.build</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/auto/samplomatic.ChangeBasis.html">samplomatic.ChangeBasis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/auto/samplomatic.InjectNoise.html">samplomatic.InjectNoise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/auto/samplomatic.Tag.html">samplomatic.Tag</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/auto/samplomatic.Twirl.html">samplomatic.Twirl</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/samplomatic.aliases.html">samplomatic.aliases</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.annotations.html">samplomatic.annotations</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of samplomatic.annotations</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.annotations.ChangeBasisMode.html">ChangeBasisMode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.annotations.DecompositionMode.html">DecompositionMode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.annotations.DressingMode.html">DressingMode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.annotations.GroupMode.html">GroupMode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.annotations.InjectLocalClifford.html">InjectLocalClifford</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.annotations.InjectionSite.html">InjectionSite</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.ChangeBasis.html">samplomatic.ChangeBasis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.InjectNoise.html">samplomatic.InjectNoise</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.Tag.html">samplomatic.Tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.Twirl.html">samplomatic.Twirl</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/auto/samplomatic.build.html">samplomatic.build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/auto/samplomatic.ChangeBasis.html">samplomatic.ChangeBasis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html">samplomatic.InjectNoise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/auto/samplomatic.Tag.html">samplomatic.Tag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/auto/samplomatic.Twirl.html">samplomatic.Twirl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/samplomatic.aliases.html">samplomatic.aliases</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.annotations.html">samplomatic.annotations</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of samplomatic.annotations</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.annotations.ChangeBasisMode.html">ChangeBasisMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.annotations.DecompositionMode.html">DecompositionMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.annotations.DressingMode.html">DressingMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.annotations.GroupMode.html">GroupMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.annotations.InjectLocalClifford.html">InjectLocalClifford</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.annotations.InjectionSite.html">InjectionSite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.ChangeBasis.html">samplomatic.ChangeBasis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html">samplomatic.InjectNoise</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.Tag.html">samplomatic.Tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.Twirl.html">samplomatic.Twirl</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.builders.html">samplomatic.builders</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of samplomatic.builders</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.builders.pre_build.html">pre_build</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.build.html">samplomatic.build</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.builders.html">samplomatic.builders</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of samplomatic.builders</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.builders.pre_build.html">pre_build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.build.html">samplomatic.build</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.constants.html">samplomatic.constants</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle navigation of samplomatic.constants</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.constants.Direction.html">Direction</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.constants.html">samplomatic.constants</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle navigation of samplomatic.constants</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.constants.Direction.html">Direction</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.distributions.html">samplomatic.distributions</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle navigation of samplomatic.distributions</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.BalancedUniformPauli.html">BalancedUniformPauli</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.Distribution.html">Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.HaarU2.html">HaarU2</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.UniformC1.html">UniformC1</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.UniformLocalC1.html">UniformLocalC1</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.UniformPauli.html">UniformPauli</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.distributions.UniformPauliSubset.html">UniformPauliSubset</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.distributions.html">samplomatic.distributions</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle navigation of samplomatic.distributions</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.BalancedUniformPauli.html">BalancedUniformPauli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.Distribution.html">Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.HaarU2.html">HaarU2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.UniformC1.html">UniformC1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.UniformLocalC1.html">UniformLocalC1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.UniformPauli.html">UniformPauli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.distributions.UniformPauliSubset.html">UniformPauliSubset</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.exceptions.html">samplomatic.exceptions</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><div class="visually-hidden">Toggle navigation of samplomatic.exceptions</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.BuildError.html">BuildError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.DeserializationError.html">DeserializationError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.ParameterError.html">ParameterError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SamplexBuildError.html">SamplexBuildError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SamplexConstructionError.html">SamplexConstructionError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SamplexError.html">SamplexError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SamplexInputError.html">SamplexInputError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SamplexRuntimeError.html">SamplexRuntimeError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SerializationError.html">SerializationError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.SynthError.html">SynthError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.TemplateBuildError.html">TemplateBuildError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.exceptions.VirtualGateError.html">VirtualGateError</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.exceptions.html">samplomatic.exceptions</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><div class="visually-hidden">Toggle navigation of samplomatic.exceptions</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.BuildError.html">BuildError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.DeserializationError.html">DeserializationError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.ParameterError.html">ParameterError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SamplexBuildError.html">SamplexBuildError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SamplexConstructionError.html">SamplexConstructionError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SamplexError.html">SamplexError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SamplexInputError.html">SamplexInputError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SamplexRuntimeError.html">SamplexRuntimeError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SerializationError.html">SerializationError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.SynthError.html">SynthError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.TemplateBuildError.html">TemplateBuildError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.exceptions.VirtualGateError.html">VirtualGateError</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.graph_utils.html">samplomatic.graph_utils</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><div class="visually-hidden">Toggle navigation of samplomatic.graph_utils</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.graph_utils.find_unreachable_nodes.html">find_unreachable_nodes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.graph_utils.get_clusters.html">get_clusters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.graph_utils.replace_edges_with_one_edge.html">replace_edges_with_one_edge</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.graph_utils.replace_nodes_with_one_node.html">replace_nodes_with_one_node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.graph_utils.NodeCandidate.html">NodeCandidate</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.graph_utils.html">samplomatic.graph_utils</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><div class="visually-hidden">Toggle navigation of samplomatic.graph_utils</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.graph_utils.find_unreachable_nodes.html">find_unreachable_nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.graph_utils.get_clusters.html">get_clusters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.graph_utils.replace_edges_with_one_edge.html">replace_edges_with_one_edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.graph_utils.replace_nodes_with_one_node.html">replace_nodes_with_one_node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.graph_utils.NodeCandidate.html">NodeCandidate</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.partition.html">samplomatic.partition</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><div class="visually-hidden">Toggle navigation of samplomatic.partition</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.partition.Partition.html">Partition</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.partition.html">samplomatic.partition</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><div class="visually-hidden">Toggle navigation of samplomatic.partition</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.partition.Partition.html">Partition</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.pre_samplex.html">samplomatic.pre_samplex</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><div class="visually-hidden">Toggle navigation of samplomatic.pre_samplex</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.DanglerMatch.html">DanglerMatch</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreChangeBasis.html">PreChangeBasis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreCollect.html">PreCollect</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreEdge.html">PreEdge</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreEmit.html">PreEmit</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreInjectNoise.html">PreInjectNoise</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreMeasure.html">PreMeasure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreNode.html">PreNode</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PrePropagate.html">PrePropagate</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PrePropagateKey.html">PrePropagateKey</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.pre_samplex.PreSamplex.html">PreSamplex</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.pre_samplex.html">samplomatic.pre_samplex</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><div class="visually-hidden">Toggle navigation of samplomatic.pre_samplex</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.DanglerMatch.html">DanglerMatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreChangeBasis.html">PreChangeBasis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreCollect.html">PreCollect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreEdge.html">PreEdge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreEmit.html">PreEmit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreInjectNoise.html">PreInjectNoise</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreMeasure.html">PreMeasure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreNode.html">PreNode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PrePropagate.html">PrePropagate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PrePropagateKey.html">PrePropagateKey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.pre_samplex.PreSamplex.html">PreSamplex</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.quantum_program.html">samplomatic.quantum_program</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><div class="visually-hidden">Toggle navigation of samplomatic.quantum_program</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.ChunkPart.html">ChunkPart</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.ChunkSpan.html">ChunkSpan</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.ChunkTiming.html">ChunkTiming</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.CircuitItem.html">CircuitItem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.QuantumProgram.html">QuantumProgram</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.QuantumProgramItem.html">QuantumProgramItem</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.QuantumProgramItemResult.html">QuantumProgramItemResult</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.QuantumProgramResult.html">QuantumProgramResult</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.quantum_program.SamplexItem.html">SamplexItem</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.quantum_program.html">samplomatic.quantum_program</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><div class="visually-hidden">Toggle navigation of samplomatic.quantum_program</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.ChunkPart.html">ChunkPart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.ChunkSpan.html">ChunkSpan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.ChunkTiming.html">ChunkTiming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.CircuitItem.html">CircuitItem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.QuantumProgram.html">QuantumProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.QuantumProgramItem.html">QuantumProgramItem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.QuantumProgramItemResult.html">QuantumProgramItemResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.QuantumProgramResult.html">QuantumProgramResult</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.quantum_program.SamplexItem.html">SamplexItem</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.samplex.html">samplomatic.samplex</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><div class="visually-hidden">Toggle navigation of samplomatic.samplex</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.samplex.ParameterExpressionTable.html">ParameterExpressionTable</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.samplex.Samplex.html">Samplex</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.samplex.SamplexOutput.html">SamplexOutput</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/samplomatic.samplex.nodes.html">samplomatic.samplex.nodes</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><div class="visually-hidden">Toggle navigation of samplomatic.samplex.nodes</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.ChangeBasisNode.html">ChangeBasisNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.CollectTemplateValues.html">CollectTemplateValues</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.CollectZ2ToOutputNode.html">CollectZ2ToOutputNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.CollectionNode.html">CollectionNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.CombineRegistersNode.html">CombineRegistersNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.ConversionNode.html">ConversionNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.DistributionSamplingNode.html">DistributionSamplingNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.EvaluationNode.html">EvaluationNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.InjectNoiseNode.html">InjectNoiseNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.LeftMultiplicationNode.html">LeftMultiplicationNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.LeftU2ParametricMultiplicationNode.html">LeftU2ParametricMultiplicationNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.Node.html">Node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.PauliPastCliffordNode.html">PauliPastCliffordNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.PropagateLocalC1Node.html">PropagateLocalC1Node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.PropagateLocalPauliNode.html">PropagateLocalPauliNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.RightMultiplicationNode.html">RightMultiplicationNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.RightU2ParametricMultiplicationNode.html">RightU2ParametricMultiplicationNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.SamplingNode.html">SamplingNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.SliceRegisterNode.html">SliceRegisterNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.TwirlSamplingNode.html">TwirlSamplingNode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.samplex.nodes.U2ParametricMultiplicationNode.html">U2ParametricMultiplicationNode</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.serialization.html">samplomatic.serialization</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><div class="visually-hidden">Toggle navigation of samplomatic.serialization</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.serialization.samplex_from_json.html">samplex_from_json</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.serialization.samplex_to_json.html">samplex_to_json</a></li>
-</ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.synths.html">samplomatic.synths</a><input class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><div class="visually-hidden">Toggle navigation of samplomatic.synths</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.synths.get_synth.html">get_synth</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.synths.RzRxSynth.html">RzRxSynth</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.synths.RzSxSynth.html">RzSxSynth</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.synths.Synth.html">Synth</a></li>
-</ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.tensor_interface.html">samplomatic.tensor_interface</a><input class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><div class="visually-hidden">Toggle navigation of samplomatic.tensor_interface</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.tensor_interface.PauliLindbladMapSpecification.html">PauliLindbladMapSpecification</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.tensor_interface.Specification.html">Specification</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.tensor_interface.TensorInterface.html">TensorInterface</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.tensor_interface.TensorSpecification.html">TensorSpecification</a></li>
-</ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.transpiler.html">samplomatic.transpiler</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><div class="visually-hidden">Toggle navigation of samplomatic.transpiler</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html">generate_boxing_pass_manager</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/samplomatic.transpiler.passes.html">samplomatic.transpiler.passes</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><div class="visually-hidden">Toggle navigation of samplomatic.transpiler.passes</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.AbsorbSingleQubitGates.html">AbsorbSingleQubitGates</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.AddInjectNoise.html">AddInjectNoise</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.AddTags.html">AddTags</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.AddTerminalRightDressedBoxes.html">AddTerminalRightDressedBoxes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.GroupGatesIntoBoxes.html">GroupGatesIntoBoxes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.GroupMeasIntoBoxes.html">GroupMeasIntoBoxes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.InlineBoxes.html">InlineBoxes</a></li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="../api/samplomatic.transpiler.passes.insert_noops.html">samplomatic.transpiler.passes.insert_noops</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><div class="visually-hidden">Toggle navigation of samplomatic.transpiler.passes.insert_noops</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l5"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.insert_noops.AddNoops.html">AddNoops</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.insert_noops.AddNoopsActiveAccum.html">AddNoopsActiveAccum</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.insert_noops.AddNoopsActiveCircuit.html">AddNoopsActiveCircuit</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.insert_noops.AddNoopsAll.html">AddNoopsAll</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.samplex.html">samplomatic.samplex</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><div class="visually-hidden">Toggle navigation of samplomatic.samplex</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.ParameterExpressionTable.html">ParameterExpressionTable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.Samplex.html">Samplex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.SamplexOutput.html">SamplexOutput</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/samplomatic.samplex.nodes.html">samplomatic.samplex.nodes</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><div class="visually-hidden">Toggle navigation of samplomatic.samplex.nodes</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.ChangeBasisNode.html">ChangeBasisNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.CollectTemplateValues.html">CollectTemplateValues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.CollectZ2ToOutputNode.html">CollectZ2ToOutputNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.CollectionNode.html">CollectionNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.CombineRegistersNode.html">CombineRegistersNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.ConversionNode.html">ConversionNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.DistributionSamplingNode.html">DistributionSamplingNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.EvaluationNode.html">EvaluationNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.InjectNoiseNode.html">InjectNoiseNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.LeftMultiplicationNode.html">LeftMultiplicationNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.LeftU2ParametricMultiplicationNode.html">LeftU2ParametricMultiplicationNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.Node.html">Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.PauliPastCliffordNode.html">PauliPastCliffordNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.PropagateLocalC1Node.html">PropagateLocalC1Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.PropagateLocalPauliNode.html">PropagateLocalPauliNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.RightMultiplicationNode.html">RightMultiplicationNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.RightU2ParametricMultiplicationNode.html">RightU2ParametricMultiplicationNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.SamplingNode.html">SamplingNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.SliceRegisterNode.html">SliceRegisterNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.TwirlSamplingNode.html">TwirlSamplingNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.samplex.nodes.U2ParametricMultiplicationNode.html">U2ParametricMultiplicationNode</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.serialization.html">samplomatic.serialization</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><div class="visually-hidden">Toggle navigation of samplomatic.serialization</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.serialization.samplex_from_json.html">samplex_from_json</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.serialization.samplex_to_json.html">samplex_to_json</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.utils.html">samplomatic.utils</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><div class="visually-hidden">Toggle navigation of samplomatic.utils</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.deprecate_arg.html">deprecate_arg</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.extend_annotations.html">extend_annotations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.filter_annotations.html">filter_annotations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.find_unique_box_instructions.html">find_unique_box_instructions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.get_annotation.html">get_annotation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.map_annotations.html">map_annotations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.replace_annotations.html">replace_annotations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.strip_annotations.html">strip_annotations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.unbox.html">unbox</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.undress_box.html">undress_box</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.validate_literals.html">validate_literals</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.BoxKey.html">BoxKey</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.utils.FrozenDict.html">FrozenDict</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.synths.html">samplomatic.synths</a><input class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><div class="visually-hidden">Toggle navigation of samplomatic.synths</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.synths.get_synth.html">get_synth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.synths.RzRxSynth.html">RzRxSynth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.synths.RzSxSynth.html">RzSxSynth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.synths.Synth.html">Synth</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.virtual_registers.html">samplomatic.virtual_registers</a><input class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><div class="visually-hidden">Toggle navigation of samplomatic.virtual_registers</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.C1Register.html">C1Register</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.GroupRegister.html">GroupRegister</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.PauliRegister.html">PauliRegister</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.U2Register.html">U2Register</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.VirtualRegister.html">VirtualRegister</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.VirtualType.html">VirtualType</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.virtual_registers.Z2Register.html">Z2Register</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.tensor_interface.html">samplomatic.tensor_interface</a><input class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><div class="visually-hidden">Toggle navigation of samplomatic.tensor_interface</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.tensor_interface.PauliLindbladMapSpecification.html">PauliLindbladMapSpecification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.tensor_interface.Specification.html">Specification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.tensor_interface.TensorInterface.html">TensorInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.tensor_interface.TensorSpecification.html">TensorSpecification</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/samplomatic.visualization.html">samplomatic.visualization</a><input class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><div class="visually-hidden">Toggle navigation of samplomatic.visualization</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/auto/samplomatic.visualization.plot_graph.html">plot_graph</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.transpiler.html">samplomatic.transpiler</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><div class="visually-hidden">Toggle navigation of samplomatic.transpiler</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html">generate_boxing_pass_manager</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/samplomatic.transpiler.passes.html">samplomatic.transpiler.passes</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><div class="visually-hidden">Toggle navigation of samplomatic.transpiler.passes</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.AbsorbSingleQubitGates.html">AbsorbSingleQubitGates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.AddInjectNoise.html">AddInjectNoise</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.AddTags.html">AddTags</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.AddTerminalRightDressedBoxes.html">AddTerminalRightDressedBoxes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.GroupGatesIntoBoxes.html">GroupGatesIntoBoxes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.GroupMeasIntoBoxes.html">GroupMeasIntoBoxes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.InlineBoxes.html">InlineBoxes</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../apidocs/samplomatic.transpiler.passes.insert_noops.html">samplomatic.transpiler.passes.insert_noops</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><div class="visually-hidden">Toggle navigation of samplomatic.transpiler.passes.insert_noops</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.insert_noops.AddNoops.html">AddNoops</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.insert_noops.AddNoopsActiveAccum.html">AddNoopsActiveAccum</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.insert_noops.AddNoopsActiveCircuit.html">AddNoopsActiveCircuit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.insert_noops.AddNoopsAll.html">AddNoopsAll</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/index.html">Release Notes</a><input class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><div class="visually-hidden">Toggle navigation of Release Notes</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.21.0.html">Release notes for 0.21.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.20.0.html">Release notes for 0.20.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.19.0.html">Release notes for 0.19.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.18.0.html">Release notes for 0.18.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.17.1.html">Release notes for 0.17.1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.17.0.html">Release notes for 0.17.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.16.1.html">Release notes for 0.16.1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.16.0.html">Release notes for 0.16.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.15.0.html">Release notes for 0.15.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.14.0.html">Release notes for 0.14.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.13.0.html">Release notes for 0.13.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.12.0.html">Release notes for 0.12.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.11.0.html">Release notes for 0.11.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.10.1.html">Release notes for 0.10.1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.10.0.html">Release notes for 0.10.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.9.0.html">Release notes for 0.9.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.8.0.html">Release notes for 0.8.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.7.0.html">Release notes for 0.7.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.6.0.html">Release notes for 0.6.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.5.0.html">Release notes for 0.5.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.4.0.html">Release notes for 0.4.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.3.0.html">Release notes for 0.3.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.2.0.html">Release notes for 0.2.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_0.1.0.html">Release notes for 0.1.0</a></li>
 </ul>
 </li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.utils.html">samplomatic.utils</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><div class="visually-hidden">Toggle navigation of samplomatic.utils</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.count_unique_box_instructions.html">count_unique_box_instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.deprecate_arg.html">deprecate_arg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.extend_annotations.html">extend_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.filter_annotations.html">filter_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.find_unique_box_instructions.html">find_unique_box_instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.get_annotation.html">get_annotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.map_annotations.html">map_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.replace_annotations.html">replace_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.strip_annotations.html">strip_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.unbox.html">unbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.undress_box.html">undress_box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.validate_literals.html">validate_literals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.BoxKey.html">BoxKey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.utils.FrozenDict.html">FrozenDict</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.virtual_registers.html">samplomatic.virtual_registers</a><input class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><div class="visually-hidden">Toggle navigation of samplomatic.virtual_registers</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.C1Register.html">C1Register</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.GroupRegister.html">GroupRegister</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.PauliRegister.html">PauliRegister</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.U2Register.html">U2Register</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.VirtualRegister.html">VirtualRegister</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.VirtualType.html">VirtualType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.virtual_registers.Z2Register.html">Z2Register</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/samplomatic.visualization.html">samplomatic.visualization</a><input class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><div class="visually-hidden">Toggle navigation of samplomatic.visualization</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/auto/samplomatic.visualization.plot_graph.html">plot_graph</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation instructions</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://github.com/Qiskit/samplomatic">GitHub</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://qiskit.github.io/samplomatic/benchmarks/">Benchmarks</a></li>
 </ul>
@@ -444,6 +421,8 @@
     </div>
     <div class="qiskit-previous-releases-list-container">
         <ul>
+        
+            <li><a href="/samplomatic/stable/0.21.0/index.html" rel="nofollow noindex">0.21.0</a></li>
         
             <li><a href="/samplomatic/stable/0.20.0/index.html" rel="nofollow noindex">0.20.0</a></li>
         
@@ -514,13 +493,10 @@
         <article role="main" id="furo-main-content">
           <section id="transpiler">
 <h1>Transpiler<a class="headerlink" href="#transpiler" title="Link to this heading">¶</a></h1>
-<p>The <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> function is a flexible and convenient tool to
-build a <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.PassManager" title="(in Qiskit v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qiskit.transpiler.PassManager</span></code></a> able to group the circuit instructions into annotated boxes.
-Whether you want to automate your workflow, you are interested in trying different boxing strategies for your
-circuits, or you simply want a quick and easy alternative to grouping and annotating by hand,
-<a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> can help you achieve your goals.</p>
-<p>This guide illustrates how to use <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> and its arguments.
-To highlight the effects of each of the function’s arguments, in the sections that follow we will mainly target
+<p>The <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> function is a flexible and convenient tool to
+build a <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.PassManager" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qiskit.transpiler.PassManager</span></code></a> that can group the circuit instructions into annotated boxes. This gives an easy alternative to manually grouping and annotating circuits, and is useful for automating a workflow, testing different circuit boxing strategies, and so on.</p>
+<p>This guide illustrates how to use <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> and its arguments.
+To highlight the effects of each of the function’s arguments, the following sections mainly refer to
 the circuit below.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -548,13 +524,13 @@ the circuit below.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b40fd709e9f51e29541dec43c1d98d50bcd0a34a1b795749eee9d8bde065b931.png" src="../_images/b40fd709e9f51e29541dec43c1d98d50bcd0a34a1b795749eee9d8bde065b931.png" />
+<img alt="../_images/cf27e1ef03e51b2360c90165a4efeaa793da36083bb674774ca06c8181ef63dd.png" src="../_images/cf27e1ef03e51b2360c90165a4efeaa793da36083bb674774ca06c8181ef63dd.png" />
 </div>
 </div>
 <section id="group-operations-into-boxes">
 <h2>Group operations into boxes<a class="headerlink" href="#group-operations-into-boxes" title="Link to this heading">¶</a></h2>
 <p>The argument <code class="docutils literal notranslate"><span class="pre">enable_gates</span></code> can be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> to specify whether the two-qubit gates should be grouped into
-boxes. Similarly, <code class="docutils literal notranslate"><span class="pre">enable_measures</span></code> allows specifying whether or not measurements should be grouped. The following
+boxes. Similarly, <code class="docutils literal notranslate"><span class="pre">enable_measures</span></code> specifies whether or not measurements should be grouped. The following
 snippet shows an example where both gates and measurements are grouped.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -570,16 +546,16 @@ snippet shows an example where both gates and measurements are grouped.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/056c8d3cbd2c41f8b7d0415772853692ae9c42f4c4c35e6a4632576f6d9792af.png" src="../_images/056c8d3cbd2c41f8b7d0415772853692ae9c42f4c4c35e6a4632576f6d9792af.png" />
+<img alt="../_images/b323dde8a5412e42359aef1831af92ed3702d2251547c663208dc084a2995276.png" src="../_images/b323dde8a5412e42359aef1831af92ed3702d2251547c663208dc084a2995276.png" />
 </div>
 </div>
 <p>As can be seen in the figure, the pass manager creates boxes of two types: those that contain a single layer of
 two-qubit gates, and those that contain a single layer of measurements. This separation reflects standard practices
 in noise learning and mitigation protocols, which usually target layers of homogeneous operations. The two-qubit gates
 and measurements are placed in the leftmost box that can accommodate them, and every single-qubit gates is placed in
-the same box as the two-qubit gate or measurement they preceed.</p>
-<p>The following snippet shows another example where <code class="docutils literal notranslate"><span class="pre">enable_gates</span></code> is set to <code class="docutils literal notranslate"><span class="pre">False</span></code>. As can be seen, the two-qubit
-gates are not grouped into boxes, nor are the single-qubit gates that preceed them.</p>
+the same box as the two-qubit gate or measurement they precede.</p>
+<p>The following code shows an example where <code class="docutils literal notranslate"><span class="pre">enable_gates</span></code> is set to <code class="docutils literal notranslate"><span class="pre">False</span></code>. As can be seen, the two-qubit
+gates are not grouped into boxes, nor are the single-qubit gates that precede them.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">(</span>
@@ -592,17 +568,17 @@ gates are not grouped into boxes, nor are the single-qubit gates that preceed th
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/740dd907f2074ae6088d2b6c76cc6d78a466ba2284a07e59e4d5931ad0abe4c6.png" src="../_images/740dd907f2074ae6088d2b6c76cc6d78a466ba2284a07e59e4d5931ad0abe4c6.png" />
+<img alt="../_images/3fc8e660b0c7eff1f5aa2e571d064f91b3eb2738c5990727e026a8ffe1101a1c.png" src="../_images/3fc8e660b0c7eff1f5aa2e571d064f91b3eb2738c5990727e026a8ffe1101a1c.png" />
 </div>
 </div>
 </section>
-<section id="choose-how-to-annotate-your-boxes">
-<h2>Choose how to annotate your boxes<a class="headerlink" href="#choose-how-to-annotate-your-boxes" title="Link to this heading">¶</a></h2>
+<section id="choose-how-to-annotate-the-boxes">
+<h2>Choose how to annotate the boxes<a class="headerlink" href="#choose-how-to-annotate-the-boxes" title="Link to this heading">¶</a></h2>
 <p>All the two-qubit gates and measurement boxes in the returned circuit own left-dressed annotations. In particular,
-all the boxes that contain two-qubit gates are annotated with a <code class="xref py py-class docutils literal notranslate"><span class="pre">Twirl</span></code>, while for measurement boxes, users can
-choose between <code class="xref py py-class docutils literal notranslate"><span class="pre">Twirl</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BasisTranform</span></code> (with <code class="docutils literal notranslate"><span class="pre">mode</span></code> aset to <code class="docutils literal notranslate"><span class="pre">&quot;measure&quot;</span></code>), or both. The following code
-generates a circuit where the all the boxes are twirled, and the measurement boxes are additionally annotated with
-<code class="xref py py-class docutils literal notranslate"><span class="pre">BasisTranform</span></code>.</p>
+all the boxes that contain two-qubit gates are annotated with a <a class="reference internal" href="../apidocs/auto/samplomatic.Twirl.html#samplomatic.Twirl" title="samplomatic.Twirl"><code class="xref py py-class docutils literal notranslate"><span class="pre">Twirl</span></code></a>. For measurement boxes, users can
+choose between <a class="reference internal" href="../apidocs/auto/samplomatic.Twirl.html#samplomatic.Twirl" title="samplomatic.Twirl"><code class="xref py py-class docutils literal notranslate"><span class="pre">Twirl</span></code></a>, <a class="reference internal" href="../apidocs/auto/samplomatic.ChangeBasis.html#samplomatic.ChangeBasis" title="samplomatic.ChangeBasis"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChangeBasis</span></code></a> (with <code class="docutils literal notranslate"><span class="pre">mode</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;measure&quot;</span></code>), or both. The following code
+generates a circuit where all the boxes are twirled, and the measurement boxes are additionally annotated with
+<a class="reference internal" href="../apidocs/auto/samplomatic.ChangeBasis.html#samplomatic.ChangeBasis" title="samplomatic.ChangeBasis"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChangeBasis</span></code></a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">(</span>
@@ -616,11 +592,11 @@ generates a circuit where the all the boxes are twirled, and the measurement box
 </div>
 </div>
 </section>
-<section id="prepare-your-circuit-for-noise-injection">
-<h2>Prepare your circuit for noise injection<a class="headerlink" href="#prepare-your-circuit-for-noise-injection" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">inject_noise_targets</span></code> allows specifying what boxes should receive an <code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotation. As an example,
-the following snippet generates a circuit where the two-qubit gates boxes own an <code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotation but the
-measurement boxes do not.</p>
+<section id="prepare-the-circuit-for-noise-injection">
+<h2>Prepare the circuit for noise injection<a class="headerlink" href="#prepare-the-circuit-for-noise-injection" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">inject_noise_targets</span></code> lets you specify which boxes should receive an <a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> annotation. For example,
+the following code generates a circuit where the two-qubit gates boxes own an <a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> annotation but the
+measurement boxes don’t.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">(</span>
@@ -634,17 +610,15 @@ measurement boxes do not.</p>
 </div>
 </div>
 <p>If a circuit contains two or more boxes that are equivalent up to single-qubit gates, all of them are annotated with
-an <code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotation with the same <code class="docutils literal notranslate"><span class="pre">ref</span></code>. Thus, the number of unique <code class="docutils literal notranslate"><span class="pre">ref</span></code>s in the returned
-circuit is equal to the number of unique boxes, with uniqueness defined up to single-qubit gates.</p>
-<p>By selecting the appropriate value for <code class="docutils literal notranslate"><span class="pre">inject_noise_strategy</span></code>, users can decide whether the <code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotations
-should have:</p>
+an <a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> annotation with the same <code class="docutils literal notranslate"><span class="pre">ref</span></code>. Thus, the number of unique <code class="docutils literal notranslate"><span class="pre">ref</span></code>s in the returned
+circuit is equal to the number of unique boxes.</p>
+<p>The value for <code class="docutils literal notranslate"><span class="pre">inject_noise_strategy</span></code> impacts the <a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> annotations.  The following values are possible:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">modifier_ref=''</span></code>, recommended when modifying the noise maps prior to sampling from them is not required,</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">modifier_ref=ref</span></code>, recommended when all the noise maps need to be scaled uniformly by the same factor, or</p></li>
-<li><p>a unique value of <code class="docutils literal notranslate"><span class="pre">modifier_ref</span></code>, recommended when every noise map needs to be scaled by a different factor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">modifier_ref=''</span></code>: Recommended when you don’t have to modify the noise maps before sampling from them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">modifier_ref=ref</span></code>: Recommended when all the noise maps need to be scaled uniformly by the same factor.</p></li>
+<li><p>A unique value of <code class="docutils literal notranslate"><span class="pre">modifier_ref</span></code>: Recommended when every noise map needs to be scaled by a different factor.</p></li>
 </ul>
-<p>The following code generates a circuit where the two-qubit gates boxes own an <code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code> annotation with unique
-values of <code class="docutils literal notranslate"><span class="pre">modifier_ref</span></code>.</p>
+<p>The following code generates a circuit where the two-qubit gates boxes own an <a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> annotation with unique <code class="docutils literal notranslate"><span class="pre">modifier_ref</span></code> values.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">(</span>
@@ -663,15 +637,15 @@ values of <code class="docutils literal notranslate"><span class="pre">modifier_
 <h2>Select a twirling strategy<a class="headerlink" href="#select-a-twirling-strategy" title="Link to this heading">¶</a></h2>
 <p>The boxing pass manager begins by choosing which entangling gates and measurement instructions should appear in the same boxes.
 Once this is accomplished, boxes will not, in general, be full-width—they will likely include only a subset of the qubits that are active in the circuit or present in the backend target.
-In typical configurations of the boxing pass manager, since all qubits a box instruction acts on are twirled (even those for which no instruction inside the box act on), having partial-width boxes affects the noise-tailoring effects of twirling; the idling qubits are not twirled and can, for example, build up coherent errors while the box is applied.
+In typical configurations of the boxing pass manager, since all qubits that a box instruction acts on are twirled (even those for which no instruction inside the box act on), having partial-width boxes affects the noise-tailoring effects of twirling. The idling qubits are not twirled and can, for example, build up coherent errors while the box is applied.
 The <code class="docutils literal notranslate"><span class="pre">twirling_strategy</span></code> provides options for extending the qubits owned by each box, thereby modifying the number of idling qubits:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;active&quot;</span></code> (default) does not extend the boxes to any idling qubits.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;active_accum&quot;</span></code> extends all boxes to those qubits that have already been acted on by some prior instruction in the circuit. This is useful if you want to leave qubits at the start of the circuit in their ground state for as long as possible by not twirling them until they become active.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;active_circuit&quot;</span></code> extends all boxes to those qubits that are acted on by any instruction in the entire circuit. This is useful if you have a structured circuit with repeated entangling layers and you want to minimize the number of unique boxes because each one will need to have its noise learned.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;active_accum&quot;</span></code> extends all boxes to those qubits that have already been acted on by a prior instruction in the circuit. This is useful if you want to leave qubits at the start of the circuit in their ground state for as long as possible by not twirling them until they become active.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;active_circuit&quot;</span></code> extends all boxes to those qubits that are acted on by any instruction in the circuit. This is useful if you have a structured circuit with repeated entangling layers and you want to minimize the number of unique boxes because each one needs to have its noise learned.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> extends all boxes to all qubits in all quantum registers of the circuit. This is useful as an extension to <code class="docutils literal notranslate"><span class="pre">&quot;active_circuit&quot;</span></code> where you want all qubits in the QPU to always be twirled.</p></li>
 </ul>
-<p>To demonstrate, we apply each of the strategies to our base circuit and draw the resulting outcomes.</p>
+<p>In the following example, each of the strategies is applied to the base circuit, then the results are drawn.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">circuit</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -691,7 +665,7 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c3c8ccadb9d8d9a82a1a6813529cc9dee2865b140ba6dd28381d60d9cc7adce7.png" src="../_images/c3c8ccadb9d8d9a82a1a6813529cc9dee2865b140ba6dd28381d60d9cc7adce7.png" />
+<img alt="../_images/cdf089891dabe1650f1303c8c747aa8cf03cdde4dfc42c772fe2264bd7a49a1b.png" src="../_images/cdf089891dabe1650f1303c8c747aa8cf03cdde4dfc42c772fe2264bd7a49a1b.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -711,14 +685,14 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/882277984b610568f9c362718059cc639cad6465a47854afda42e2fb75a2f294.png" src="../_images/882277984b610568f9c362718059cc639cad6465a47854afda42e2fb75a2f294.png" />
+<img alt="../_images/b810ecc4c65822cf60b3d652792a4089c5f931ad1e8320eccdd89bc50a08ba6d.png" src="../_images/b810ecc4c65822cf60b3d652792a4089c5f931ad1e8320eccdd89bc50a08ba6d.png" />
 </div>
 </div>
 </section>
 <section id="specify-how-to-treat-barriers">
 <h2>Specify how to treat barriers<a class="headerlink" href="#specify-how-to-treat-barriers" title="Link to this heading">¶</a></h2>
-<p>By default, barriers are removed from the circuit after all entangling gates and measurement instructions have been boxed as instructed, including their extensions due to the <code class="docutils literal notranslate"><span class="pre">twirling_strategy</span></code> selection, but prior to single-qubit gates being added to the box immediately on their right, if possible.</p>
-<p>For example, if we start with the following circuit that contains a barrier:</p>
+<p>By default, barriers are removed from the circuit after all entangling gates and measurement instructions have been boxed as instructed, including their extensions due to the <code class="docutils literal notranslate"><span class="pre">twirling_strategy</span></code> selection, but before single-qubit gates are added to the box immediately on their right, if possible.</p>
+<p>For example, the following circuit contains a barrier:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">circuit_with_barrier</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
@@ -733,10 +707,10 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/bafc98a0756a83734e2d6a9f568c326b37d7afd8caea75f91fb573d6d1c0be94.png" src="../_images/bafc98a0756a83734e2d6a9f568c326b37d7afd8caea75f91fb573d6d1c0be94.png" />
+<img alt="../_images/f2343807597155ab5301205803954b95d29ba0d7370440bd861439fd83d1a193.png" src="../_images/f2343807597155ab5301205803954b95d29ba0d7370440bd861439fd83d1a193.png" />
 </div>
 </div>
-<p>Then the default behaviour will prevent the two entangling gates from ending up in the same box, though it will let the single-qubit gates be absorbed into the next available box despite the barrier.</p>
+<p>The default behavior prevents the two entangling gates from ending up in the same box, although it lets the single-qubit gates be absorbed into the next available box despite the barrier.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">()</span>
@@ -746,7 +720,7 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/e30bc178766f85c2ec2872acfd76afe77eff55a123bd5555727b6dca5acc30b1.png" src="../_images/e30bc178766f85c2ec2872acfd76afe77eff55a123bd5555727b6dca5acc30b1.png" />
+<img alt="../_images/7e0812ac6b3f2405c765338ab25c2e9179165a7257ef1d996bea99f94cb39ca6.png" src="../_images/7e0812ac6b3f2405c765338ab25c2e9179165a7257ef1d996bea99f94cb39ca6.png" />
 </div>
 </div>
 <p>Setting <code class="docutils literal notranslate"><span class="pre">remove_barriers</span></code> to <code class="docutils literal notranslate"><span class="pre">'never'</span></code> preserves the barriers so that single-qubit gates are constrained.</p>
@@ -760,10 +734,10 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/e812fe1901a4cd65101f91e266d04598bc0dcc89d068104b49bdb01283c19d62.png" src="../_images/e812fe1901a4cd65101f91e266d04598bc0dcc89d068104b49bdb01283c19d62.png" />
+<img alt="../_images/6b57e625509dd8ca55fbd96994398b03ac2fe6f76f21535db9bd042d4c68c987.png" src="../_images/6b57e625509dd8ca55fbd96994398b03ac2fe6f76f21535db9bd042d4c68c987.png" />
 </div>
 </div>
-<p>And finally, if we elect to remove the barriers immediately, then the entanglers are no longer constrained to end up in separate boxes.</p>
+<p>Finally, if the barriers are removed immediately, the entanglers are no longer constrained to end up in separate boxes.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">(</span><span class="n">remove_barriers</span><span class="o">=</span><span class="s2">"immediately"</span><span class="p">)</span>
@@ -774,15 +748,15 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/d40a8f3749ec33fbcdcd90c46d50203b71b742e6db55b7f65c1d4dd1ce3c451d.png" src="../_images/d40a8f3749ec33fbcdcd90c46d50203b71b742e6db55b7f65c1d4dd1ce3c451d.png" />
+<img alt="../_images/9a44c59a05a44a3e8f0ce9b7edd3ccc2896c6a68fb00ed110a7e225f52a7ca73.png" src="../_images/9a44c59a05a44a3e8f0ce9b7edd3ccc2896c6a68fb00ed110a7e225f52a7ca73.png" />
 </div>
 </div>
 <section id="how-stratification-works">
 <h3>How stratification works<a class="headerlink" href="#how-stratification-works" title="Link to this heading">¶</a></h3>
 <p>The boxing pass manager runs two key passes in sequence:</p>
 <ol class="arabic simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code></strong> — stratifies entangling gates into boxes. Single-qubit gates are ignored entirely at this stage; only two-qubit gates are grouped.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">AbsorbSingleQubitGates</span></code></strong> — absorbs each single-qubit gate into the nearest eligible box to its right.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code></strong> — Stratifies entangling gates into boxes. Single-qubit gates are ignored at this stage; only two-qubit gates are grouped.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">AbsorbSingleQubitGates</span></code></strong> — Absorbs each single-qubit gate into the nearest eligible box to its right.</p></li>
 </ol>
 <p>During stratification, <code class="docutils literal notranslate"><span class="pre">GroupGatesIntoBoxes</span></code> traverses the circuit DAG in topological order and places each two-qubit gate in the <strong>earliest group</strong> whose qubits are not yet occupied. Three kinds of instructions act as <strong>delimiters</strong> that flush the current group for their qubits, forcing subsequent gates on those qubits into a new group:</p>
 <ul class="simple">
@@ -794,28 +768,28 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </section>
 <section id="why-remove-barriers-after-stratification-is-the-recommended-default">
 <h3>Why <code class="docutils literal notranslate"><span class="pre">remove_barriers=&quot;after_stratification&quot;</span></code> is the recommended default<a class="headerlink" href="#why-remove-barriers-after-stratification-is-the-recommended-default" title="Link to this heading">¶</a></h3>
-<p>The default <code class="docutils literal notranslate"><span class="pre">&quot;after_stratification&quot;</span></code> mode is chosen because it combines two benefits:</p>
-<ol class="arabic simple">
+<p>The default mode is <code class="docutils literal notranslate"><span class="pre">&quot;after_stratification&quot;</span></code> because it combines two benefits:</p>
+<ul class="simple">
 <li><p>Barriers constrain how entangling gates are grouped (they act as delimiters during stratification).</p></li>
-<li><p>Barriers are removed <em>before</em> <a class="reference internal" href="../api/auto/samplomatic.transpiler.passes.AbsorbSingleQubitGates.html#samplomatic.transpiler.passes.AbsorbSingleQubitGates" title="samplomatic.transpiler.passes.AbsorbSingleQubitGates"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbsorbSingleQubitGates</span></code></a> runs, so single-qubit gates can still flow across former barrier positions and be absorbed into the nearest box.</p></li>
-</ol>
+<li><p>Barriers are removed <em>before</em> <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.passes.AbsorbSingleQubitGates.html#samplomatic.transpiler.passes.AbsorbSingleQubitGates" title="samplomatic.transpiler.passes.AbsorbSingleQubitGates"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbsorbSingleQubitGates</span></code></a> runs, so single-qubit gates can still flow across former barrier positions and be absorbed into the nearest box.</p></li>
+</ul>
 <p>By contrast:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;never&quot;</span></code> keeps barriers throughout, which traps single-qubit gates between a barrier and a box, preventing their absorption and leaving untwirled rotations in the circuit.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;immediately&quot;</span></code> removes barriers before stratification, so they have no effect on grouping at all.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;finally&quot;</span></code> is useful when you want barriers in the output circuit (e.g., for visualization), but be aware that single-qubit gates between a barrier and a box will not be absorbed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;immediately&quot;</span></code> removes barriers before stratification, so they have no effect on grouping.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;finally&quot;</span></code> is useful when you want barriers in the output circuit (for example, for visualization), but single-qubit gates between a barrier and a box are not absorbed.</p></li>
 </ul>
 </section>
 </section>
-<section id="boxing-isa-circuits-with-barriers">
-<h2>Boxing ISA circuits with barriers<a class="headerlink" href="#boxing-isa-circuits-with-barriers" title="Link to this heading">¶</a></h2>
-<p>Circuits with a repeated structure—Trotterized Hamiltonian simulations, variational ansatze, error amplification sequences—are typically built programmatically and then transpiled to ISA form. Manually adding boxes to an already-transpiled circuit is cumbersome, so the natural workflow is:</p>
+<section id="box-isa-circuits-with-barriers">
+<h2>Box ISA circuits with barriers<a class="headerlink" href="#box-isa-circuits-with-barriers" title="Link to this heading">¶</a></h2>
+<p>Circuits with a repeated structure — such as Trotterized Hamiltonian simulations, variational ansatze, and error amplification sequences — are typically built programmatically and then transpiled to ISA form. Manually adding boxes to a transpiled circuit is cumbersome, so the natural workflow is as follows:</p>
 <ol class="arabic simple">
 <li><p>Build the logical circuit, inserting <strong>barriers</strong> at the layer boundaries you want to become box boundaries.</p></li>
-<li><p>Transpile to ISA. Qiskit’s transpiler preserves barriers through routing and optimization.</p></li>
-<li><p>Run <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> on the ISA circuit.</p></li>
+<li><p>Transpile to ISA circuits. Qiskit’s transpiler preserves barriers through routing and optimization.</p></li>
+<li><p>Run <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> on the ISA circuit.</p></li>
 </ol>
-<p>Barriers are needed when the end of one layer does not cover all qubits: the greedy algorithm would otherwise place gates from the next layer—on those “free” qubits—into the same group. As a concrete example, consider a two-step Heisenberg ZZ simulation on a 5-qubit ring. Each Trotter step has three bond layers: even bonds <code class="docutils literal notranslate"><span class="pre">(0,1),</span> <span class="pre">(2,3)</span></code>, odd bonds <code class="docutils literal notranslate"><span class="pre">(1,2),</span> <span class="pre">(3,4)</span></code>, and the wrap bond <code class="docutils literal notranslate"><span class="pre">(4,0)</span></code>. After the odd-bond layer, qubits 0 and 4 are both free. Without a barrier, the wrap bond <code class="docutils literal notranslate"><span class="pre">(4,0)</span></code> gets greedy-grouped with bonds from the <em>next</em> Trotter step that use those free qubits, mixing gates from different steps in the same box.</p>
+<p>Barriers are needed when the end of one layer does not cover all qubits. The greedy algorithm would otherwise place gates from the next layer—on those “free” qubits—into the same group. As a concrete example, consider a two-step Heisenberg ZZ simulation on a 5-qubit ring. Each Trotter step has three bond layers: even bonds <code class="docutils literal notranslate"><span class="pre">(0,1),</span> <span class="pre">(2,3)</span></code>, odd bonds <code class="docutils literal notranslate"><span class="pre">(1,2),</span> <span class="pre">(3,4)</span></code>, and the wrap bond <code class="docutils literal notranslate"><span class="pre">(4,0)</span></code>. After the odd-bond layer, qubits 0 and 4 are both free. Without a barrier, the wrap bond <code class="docutils literal notranslate"><span class="pre">(4,0)</span></code> gets greedy-grouped with bonds from the <em>next</em> Trotter step that use those free qubits, mixing gates from different steps in the same box.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">QuantumCircuit</span>
@@ -845,10 +819,10 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/29c10bf74669c29886d0c221ae5acc16a0606872ad478808a0f40063c0db161e.png" src="../_images/29c10bf74669c29886d0c221ae5acc16a0606872ad478808a0f40063c0db161e.png" />
+<img alt="../_images/172fa55c9f02964fef32fc045a50b86971126be728602b3f1e4b2437df2580b7.png" src="../_images/172fa55c9f02964fef32fc045a50b86971126be728602b3f1e4b2437df2580b7.png" />
 </div>
 </div>
-<p>We transpile to ISA form, assuming the underlying device has CX as the native entangler. Note that the barriers survive transpilation and remain visible in the output circuit.</p>
+<p>The following code transpiles the circuit to ISA form, assuming the underlying device has CX as the native entangler. Note that the barriers survive transpilation and remain visible in the output circuit.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.transpiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_preset_pass_manager</span>
@@ -864,10 +838,10 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/07b9a95c90c21435dfe880b4b98dbf4d4c49a29815fc2ce7ce458809f8877ef6.png" src="../_images/07b9a95c90c21435dfe880b4b98dbf4d4c49a29815fc2ce7ce458809f8877ef6.png" />
+<img alt="../_images/e9a3fbd6ab1a91051c5cd0273d92ecebc6ae8ebbc370c30bc55daee1fd28bab7.png" src="../_images/e9a3fbd6ab1a91051c5cd0273d92ecebc6ae8ebbc370c30bc55daee1fd28bab7.png" />
 </div>
 </div>
-<p>Now we apply the boxing pass manager to the ISA circuit. Each of the three bond layers becomes a separate box in each Trotter step.</p>
+<p>Next, apply the boxing pass manager to the ISA circuit. Each of the three bond layers becomes a separate box in each Trotter step.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pm</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">()</span>
@@ -877,13 +851,13 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/d753ea1225a5860b22de02c4b163ba8516c56a26ab7664ceaf4d41b0973fdd19.png" src="../_images/d753ea1225a5860b22de02c4b163ba8516c56a26ab7664ceaf4d41b0973fdd19.png" />
+<img alt="../_images/b59e3c047264b3340d9af0f1ca74ad9f7d4c1705d4a5176e441346db9b678213.png" src="../_images/b59e3c047264b3340d9af0f1ca74ad9f7d4c1705d4a5176e441346db9b678213.png" />
 </div>
 </div>
 </section>
-<section id="incorporate-samplomatic-s-pass-manager-into-qiskit-s-preset-pass-managers">
-<h2>Incorporate Samplomatic’s pass manager into <code class="docutils literal notranslate"><span class="pre">Qiskit</span></code>’s preset pass managers<a class="headerlink" href="#incorporate-samplomatic-s-pass-manager-into-qiskit-s-preset-pass-managers" title="Link to this heading">¶</a></h2>
-<p>The code below shows how to incorporate <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> into one of Qiskit’s preset pass managers. The transpiled circuit is ISA and contains boxes.</p>
+<section id="incorporate-samplomatic-s-pass-manager-into-qiskit-preset-pass-managers">
+<h2>Incorporate Samplomatic’s pass manager into Qiskit preset pass managers<a class="headerlink" href="#incorporate-samplomatic-s-pass-manager-into-qiskit-preset-pass-managers" title="Link to this heading">¶</a></h2>
+<p>The code below shows how to incorporate <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> into a Qiskit preset pass manager. The transpiled circuit is ISA and contains boxes.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.transpiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_preset_pass_manager</span>
@@ -910,10 +884,10 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/aff003a0db407c462493d32f31cbf53fa0252769fa1124c3fee2cabb5e4a8fda.png" src="../_images/aff003a0db407c462493d32f31cbf53fa0252769fa1124c3fee2cabb5e4a8fda.png" />
+<img alt="../_images/9f660ac3d0b132116b38624dbdbabfe0098cd6a3fdc16b056bb685825ba57981.png" src="../_images/9f660ac3d0b132116b38624dbdbabfe0098cd6a3fdc16b056bb685825ba57981.png" />
 </div>
 </div>
-<p>This pattern also combines naturally with the barrier-based ISA boxing workflow. The boxing pass manager runs as a post-scheduling step, after barriers from the original logical circuit have survived transpilation, so they guide stratification exactly as expected.</p>
+<p>This pattern also combines naturally with the barrier-based ISA boxing workflow. The boxing pass manager runs as a post-scheduling step, after barriers from the original logical circuit have survived transpilation, so they guide stratification as expected.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">preset_pm</span> <span class="o">=</span> <span class="n">generate_preset_pass_manager</span><span class="p">(</span>
@@ -929,14 +903,14 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b94fa28aff1bd3aabea1777829364040d39fec509d456386c24d5f5f2b5bdf09.png" src="../_images/b94fa28aff1bd3aabea1777829364040d39fec509d456386c24d5f5f2b5bdf09.png" />
+<img alt="../_images/4905bf1df63cc83fa581ed006a93beb709be504a4f59fc7f663f4efde62da175.png" src="../_images/4905bf1df63cc83fa581ed006a93beb709be504a4f59fc7f663f4efde62da175.png" />
 </div>
 </div>
 </section>
-<section id="inspecting-and-modifying-annotations">
-<h2>Inspecting and modifying annotations<a class="headerlink" href="#inspecting-and-modifying-annotations" title="Link to this heading">¶</a></h2>
-<p>After auto-boxing, you may want to inspect the annotations on specific boxes or adjust them—for example, to add noise injection to select boxes, remove annotations from some boxes, or change the twirling group. Samplomatic provides a set of utility functions in <a class="reference internal" href="../api/samplomatic.utils.html#module-samplomatic.utils" title="samplomatic.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">samplomatic.utils</span></code></a> for this purpose. All of them return a <strong>new circuit</strong> without modifying the original.</p>
-<p><a class="reference internal" href="../api/auto/samplomatic.utils.extend_annotations.html#samplomatic.utils.extend_annotations" title="samplomatic.utils.extend_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">extend_annotations()</span></code></a> appends one or more annotations to every box in the circuit.</p>
+<section id="inspect-and-modify-annotations">
+<h2>Inspect and modify annotations<a class="headerlink" href="#inspect-and-modify-annotations" title="Link to this heading">¶</a></h2>
+<p>After auto-boxing, you might want to inspect the annotations on specific boxes or adjust them. For example, to add noise injection, remove annotations, or change a twirling group. Samplomatic provides a set of utility functions in <a class="reference internal" href="../apidocs/samplomatic.utils.html#module-samplomatic.utils" title="samplomatic.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">samplomatic.utils</span></code></a> for this purpose. All of them return a <strong>new circuit</strong> without modifying the original.</p>
+<p><a class="reference internal" href="../apidocs/auto/samplomatic.utils.extend_annotations.html#samplomatic.utils.extend_annotations" title="samplomatic.utils.extend_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">extend_annotations()</span></code></a> appends one or more annotations to every box in the circuit.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">samplomatic</span><span class="w"> </span><span class="kn">import</span> <span class="n">InjectNoise</span><span class="p">,</span> <span class="n">Twirl</span>
@@ -951,10 +925,10 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/e30bc178766f85c2ec2872acfd76afe77eff55a123bd5555727b6dca5acc30b1.png" src="../_images/e30bc178766f85c2ec2872acfd76afe77eff55a123bd5555727b6dca5acc30b1.png" />
+<img alt="../_images/7e0812ac6b3f2405c765338ab25c2e9179165a7257ef1d996bea99f94cb39ca6.png" src="../_images/7e0812ac6b3f2405c765338ab25c2e9179165a7257ef1d996bea99f94cb39ca6.png" />
 </div>
 </div>
-<p><a class="reference internal" href="../api/auto/samplomatic.utils.filter_annotations.html#samplomatic.utils.filter_annotations" title="samplomatic.utils.filter_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">filter_annotations()</span></code></a> keeps only annotations of specified types, removing the rest. <a class="reference internal" href="../api/auto/samplomatic.utils.replace_annotations.html#samplomatic.utils.replace_annotations" title="samplomatic.utils.replace_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">replace_annotations()</span></code></a> applies a callable to each annotation; the callable returns a list of annotations to substitute in its place (return <code class="docutils literal notranslate"><span class="pre">[]</span></code> to remove, a single-element list to replace, or a multi-element list to expand).</p>
+<p><a class="reference internal" href="../apidocs/auto/samplomatic.utils.filter_annotations.html#samplomatic.utils.filter_annotations" title="samplomatic.utils.filter_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">filter_annotations()</span></code></a> keeps only annotations of specified types, removing the rest. <a class="reference internal" href="../apidocs/auto/samplomatic.utils.replace_annotations.html#samplomatic.utils.replace_annotations" title="samplomatic.utils.replace_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">replace_annotations()</span></code></a> applies a callable to each annotation; the callable returns a list of annotations to substitute in its place (return <code class="docutils literal notranslate"><span class="pre">[]</span></code> to remove, a single-element list to replace, or a multi-element list to expand).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">samplomatic.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_annotations</span><span class="p">,</span> <span class="n">replace_annotations</span>
@@ -970,14 +944,14 @@ The <code class="docutils literal notranslate"><span class="pre">twirling_strate
 </div>
 </div>
 </div>
-<p>The general-purpose <a class="reference internal" href="../api/auto/samplomatic.utils.map_annotations.html#samplomatic.utils.map_annotations" title="samplomatic.utils.map_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">map_annotations()</span></code></a> function accepts any callable mapping a list of annotations to a new list, giving you full control over per-box transformations. <a class="reference internal" href="../api/auto/samplomatic.utils.strip_annotations.html#samplomatic.utils.strip_annotations" title="samplomatic.utils.strip_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">strip_annotations()</span></code></a> is a convenience wrapper that removes all annotations from every box.</p>
-<p>For bulk changes like adding <a class="reference internal" href="../api/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> to all gate boxes, the <code class="docutils literal notranslate"><span class="pre">inject_noise_targets</span></code> parameter of <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> is still the most concise option. These utilities are most useful for selective per-box edits that the pass manager parameters do not cover.</p>
+<p>The general-purpose <a class="reference internal" href="../apidocs/auto/samplomatic.utils.map_annotations.html#samplomatic.utils.map_annotations" title="samplomatic.utils.map_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">map_annotations()</span></code></a> function accepts any callable that maps a list of annotations to a new list, giving you full control over per-box transformations. <a class="reference internal" href="../apidocs/auto/samplomatic.utils.strip_annotations.html#samplomatic.utils.strip_annotations" title="samplomatic.utils.strip_annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">strip_annotations()</span></code></a> is a convenience wrapper that removes all annotations from every box.</p>
+<p>For bulk changes like adding <a class="reference internal" href="../apidocs/auto/samplomatic.InjectNoise.html#samplomatic.InjectNoise" title="samplomatic.InjectNoise"><code class="xref py py-class docutils literal notranslate"><span class="pre">InjectNoise</span></code></a> to all gate boxes, the <code class="docutils literal notranslate"><span class="pre">inject_noise_targets</span></code> parameter of <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> is the most concise option. These utilities are useful for selective per-box edits that the pass manager parameters do not cover.</p>
 </section>
-<section id="build-your-circuit">
-<h2>Build your circuit<a class="headerlink" href="#build-your-circuit" title="Link to this heading">¶</a></h2>
-<p>Every pass manager produced by <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> returns
-circuits that can be successfully turned into a template/samplex pair by <a class="reference internal" href="../api/auto/samplomatic.build.html#samplomatic.build" title="samplomatic.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a>. As an
-example, the following code calls the <a class="reference internal" href="../api/auto/samplomatic.build.html#samplomatic.build" title="samplomatic.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a> function on a circuit produced by a boxing pass
+<section id="build-a-circuit">
+<h2>Build a circuit<a class="headerlink" href="#build-a-circuit" title="Link to this heading">¶</a></h2>
+<p>Every pass manager produced by <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> returns
+circuits that can be successfully turned into a template/samplex pair by <a class="reference internal" href="../apidocs/auto/samplomatic.build.html#samplomatic.build" title="samplomatic.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a>. For
+example, the following code calls the <a class="reference internal" href="../apidocs/auto/samplomatic.build.html#samplomatic.build" title="samplomatic.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a> function on a circuit produced by a boxing pass
 manager.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -994,8 +968,8 @@ manager.</p>
 </div>
 </div>
 </div>
-<p>In order to ensure that any transpiled circuit can be successfully built, the pass managers know how to
-include additional boxes when they are needed. As an example, consider the circuit below, which ends with an
+<p>To ensure that any transpiled circuit can be successfully built, the pass managers know how to
+include additional boxes when they are needed. For example, consider the circuit below, which ends with an
 unmeasured qubit <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1013,15 +987,14 @@ unmeasured qubit <code class="docutils literal notranslate"><span class="pre">0<
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/84d52ecf621735bb55a2f404cee5186035aa069be5a817add7b5a326f4439c3e.png" src="../_images/84d52ecf621735bb55a2f404cee5186035aa069be5a817add7b5a326f4439c3e.png" />
+<img alt="../_images/0452779799470d2deb4d32ce19f5aa28dfe8055a064e67c0e8e5684389845b0f.png" src="../_images/0452779799470d2deb4d32ce19f5aa28dfe8055a064e67c0e8e5684389845b0f.png" />
 </div>
 </div>
-<p>Drawing left-dressed boxes around the gates and the measurements would result in a circuit that has uncollected
-virtual gates on qubit <code class="docutils literal notranslate"><span class="pre">0</span></code>, and calling <a class="reference internal" href="../api/auto/samplomatic.build.html#samplomatic.build" title="samplomatic.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a> on this circuit would result in an error. To
-avoid this, the pass managers returned by <a class="reference internal" href="../api/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> are allowed
-to add right-dressed boxes to act as collectors. As an example, in the following snippet qubit <code class="docutils literal notranslate"><span class="pre">0</span></code> is
+<p>Drawing left-dressed boxes around the gates and measurements would result in a circuit that has uncollected
+virtual gates on qubit <code class="docutils literal notranslate"><span class="pre">0</span></code>, and calling <a class="reference internal" href="../apidocs/auto/samplomatic.build.html#samplomatic.build" title="samplomatic.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a> on this circuit would result in an error. To
+avoid this, the pass managers returned by <a class="reference internal" href="../apidocs/auto/samplomatic.transpiler.generate_boxing_pass_manager.html#samplomatic.transpiler.generate_boxing_pass_manager" title="samplomatic.transpiler.generate_boxing_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_boxing_pass_manager()</span></code></a> can add right-dressed boxes to act as collectors. For example, in the following code, qubit <code class="docutils literal notranslate"><span class="pre">0</span></code> is
 terminated by a right-dressed box that picks up the uncollected virtual gate. The single-qubit gates acting on qubit
-<code class="docutils literal notranslate"><span class="pre">0</span></code> are also placed inside the box, in order to minimise the depth of the resulting circuit.</p>
+<code class="docutils literal notranslate"><span class="pre">0</span></code> are also placed inside the box in order to minimize the depth of the resulting circuit.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boxing_pass_manager</span> <span class="o">=</span> <span class="n">generate_boxing_pass_manager</span><span class="p">(</span>
@@ -1034,7 +1007,7 @@ terminated by a right-dressed box that picks up the uncollected virtual gate. Th
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/5ca9d81696e1caf8162410d65326a26f2bd258c2d1ad644d63ae69f6f8e7dcf6.png" src="../_images/5ca9d81696e1caf8162410d65326a26f2bd258c2d1ad644d63ae69f6f8e7dcf6.png" />
+<img alt="../_images/711ee3c014edf6f70ede5dfa849494286e96870b3bd70a2a89f687d83cc5bfc1.png" src="../_images/711ee3c014edf6f70ede5dfa849494286e96870b3bd70a2a89f687d83cc5bfc1.png" />
 </div>
 </div>
 <p>In another example, a right-dressed box is added to collect the virtual gates that would otherwise remain
@@ -1051,7 +1024,7 @@ uncollected due to the unboxed measurements.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/83c26fb7817bf96f3d007b1277c83199c738115e61fd46233e085da4c120a31f.png" src="../_images/83c26fb7817bf96f3d007b1277c83199c738115e61fd46233e085da4c120a31f.png" />
+<img alt="../_images/d59d0c0af3c47f474a964a455533b99e09a65364454ec04ced7581e6afac73ab.png" src="../_images/d59d0c0af3c47f474a964a455533b99e09a65364454ec04ced7581e6afac73ab.png" />
 </div>
 </div>
 </section>
@@ -1067,7 +1040,7 @@ uncollected due to the unboxed measurements.</p>
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Samplex Inputs and Outputs</div>
+                <div class="title">Samplex inputs and outputs</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -1092,7 +1065,7 @@ uncollected due to the unboxed measurements.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/08/25</div>
+              Last updated on 2026/12/17</div>
           </div>
           <div class="right-details">
             
@@ -1115,18 +1088,18 @@ uncollected due to the unboxed measurements.</p>
             <ul>
 <li><a class="reference internal" href="#">Transpiler</a><ul>
 <li><a class="reference internal" href="#group-operations-into-boxes">Group operations into boxes</a></li>
-<li><a class="reference internal" href="#choose-how-to-annotate-your-boxes">Choose how to annotate your boxes</a></li>
-<li><a class="reference internal" href="#prepare-your-circuit-for-noise-injection">Prepare your circuit for noise injection</a></li>
+<li><a class="reference internal" href="#choose-how-to-annotate-the-boxes">Choose how to annotate the boxes</a></li>
+<li><a class="reference internal" href="#prepare-the-circuit-for-noise-injection">Prepare the circuit for noise injection</a></li>
 <li><a class="reference internal" href="#select-a-twirling-strategy">Select a twirling strategy</a></li>
 <li><a class="reference internal" href="#specify-how-to-treat-barriers">Specify how to treat barriers</a><ul>
 <li><a class="reference internal" href="#how-stratification-works">How stratification works</a></li>
 <li><a class="reference internal" href="#why-remove-barriers-after-stratification-is-the-recommended-default">Why <code class="docutils literal notranslate"><span class="pre">remove_barriers=&quot;after_stratification&quot;</span></code> is the recommended default</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#boxing-isa-circuits-with-barriers">Boxing ISA circuits with barriers</a></li>
-<li><a class="reference internal" href="#incorporate-samplomatic-s-pass-manager-into-qiskit-s-preset-pass-managers">Incorporate Samplomatic’s pass manager into <code class="docutils literal notranslate"><span class="pre">Qiskit</span></code>’s preset pass managers</a></li>
-<li><a class="reference internal" href="#inspecting-and-modifying-annotations">Inspecting and modifying annotations</a></li>
-<li><a class="reference internal" href="#build-your-circuit">Build your circuit</a></li>
+<li><a class="reference internal" href="#box-isa-circuits-with-barriers">Box ISA circuits with barriers</a></li>
+<li><a class="reference internal" href="#incorporate-samplomatic-s-pass-manager-into-qiskit-preset-pass-managers">Incorporate Samplomatic’s pass manager into Qiskit preset pass managers</a></li>
+<li><a class="reference internal" href="#inspect-and-modify-annotations">Inspect and modify annotations</a></li>
+<li><a class="reference internal" href="#build-a-circuit">Build a circuit</a></li>
 </ul>
 </li>
 </ul>
@@ -1138,7 +1111,7 @@ uncollected due to the unboxed measurements.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=c4f92b34"></script>
+</div><script src="../_static/documentation_options.js?v=5686f5df"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=5fa4622c"></script>
