@@ -15,7 +15,7 @@
 import numpy as np
 import pytest
 from qiskit.circuit import ClassicalRegister, Parameter, QuantumCircuit, QuantumRegister
-from qiskit.circuit.library import CXGate, Measure, RXGate, RZGate
+from qiskit.circuit.library import CXGate, Measure, RXGate, RYGate, RZGate
 from qiskit.converters import circuit_to_dag
 from qiskit.dagcircuit import DAGOpNode
 from rustworkx import topological_sort
@@ -553,6 +553,74 @@ class TestMergeParallelPrePropagateNodes:
         pre_samplex.merge_parallel_nodes(PrePropagate)
         # The two parametric gates are merged, and the non-parameteric gates are merged
         assert len(pre_samplex.graph.nodes()) == 5
+
+    def test_merging_of_distinct_bound_1q_gates(self):
+        """Parallel bound 1Q gates in MULTIPLY mode preserve per-qubit unitaries."""
+        box = QuantumCircuit(2)
+        box.ry(0.3, 0)
+        box.ry(0.5, 1)
+        subsystems = QubitPartition(1, ((q,) for q in box.qregs[0]))
+
+        pre_samplex = PreSamplex(qubit_map={q: idx for idx, q in enumerate(box.qregs[0])})
+        pre_samplex.add_collect(subsystems, RzSxSynth(), [])
+        for instr in circuit_to_dag(box).topological_op_nodes():
+            pre_samplex.add_propagate(instr, InstructionMode.MULTIPLY, [])
+        pre_samplex.add_emit_twirl(subsystems, PauliRegister)
+        pre_samplex.add_collect(subsystems, RzSxSynth(), [])
+        pre_samplex.prune_prenodes_unreachable_from_emission()
+
+        assert len(pre_samplex.graph.nodes()) == 5
+        pre_samplex.merge_parallel_nodes(PrePropagate)
+        assert len(pre_samplex.graph.nodes()) == 4
+
+        merged_nodes = [
+            node for node in pre_samplex.graph.nodes() if isinstance(node, PrePropagate)
+        ]
+        assert len(merged_nodes) == 1
+        assert merged_nodes[0].bounded_unitaries is not None
+        assert merged_nodes[0].bounded_unitaries.shape == (2, 1, 2, 2)
+        expected_by_qubit = {0: np.asarray(RYGate(0.3)), 1: np.asarray(RYGate(0.5))}
+        expected = np.stack([expected_by_qubit[q] for (q,) in merged_nodes[0].subsystems])[
+            :, None, :, :
+        ]
+        assert np.allclose(merged_nodes[0].bounded_unitaries, expected)
+
+    def test_merging_of_identical_bound_1q_gates_keeps_broadcast_form(self):
+        """Identical parallel bound 1Q gates avoid storing redundant per-qubit unitaries."""
+        box = QuantumCircuit(2)
+        box.ry(0.3, 0)
+        box.ry(0.3, 1)
+        subsystems = QubitPartition(1, ((q,) for q in box.qregs[0]))
+
+        pre_samplex = PreSamplex(qubit_map={q: idx for idx, q in enumerate(box.qregs[0])})
+        pre_samplex.add_collect(subsystems, RzSxSynth(), [])
+        for instr in circuit_to_dag(box).topological_op_nodes():
+            pre_samplex.add_propagate(instr, InstructionMode.MULTIPLY, [])
+        pre_samplex.add_emit_twirl(subsystems, PauliRegister)
+        pre_samplex.add_collect(subsystems, RzSxSynth(), [])
+        pre_samplex.prune_prenodes_unreachable_from_emission()
+
+        pre_samplex.merge_parallel_nodes(PrePropagate)
+        merged_nodes = [
+            node for node in pre_samplex.graph.nodes() if isinstance(node, PrePropagate)
+        ]
+        assert len(merged_nodes) == 1
+        assert merged_nodes[0].bounded_unitaries is None
+
+    def test_pre_propagate_bounded_unitaries_validation(self):
+        """Mismatched bounded_unitaries length raises SamplexBuildError."""
+        subsystems = QubitIndicesPartition.from_elements([0, 1])
+        partition = SubsystemIndicesPartition(1, [(0,), (1,)])
+        with pytest.raises(SamplexBuildError, match="number of bounded unitaries"):
+            PrePropagate(
+                subsystems,
+                Direction.LEFT,
+                RYGate(0.3),
+                partition,
+                InstructionMode.MULTIPLY,
+                [],
+                bounded_unitaries=np.zeros((1, 1, 2, 2), dtype=complex),
+            )
 
     def test_pre_samplex_with_no_mergeable_pre_propagates(self):
         """Test propagating an instruction on overlapping qubits adds a new propagate node."""

@@ -1721,6 +1721,8 @@ class PreSamplex:
                     register = get_fractional_gate_register(
                         op_name, np.array(pre_propagate.bounded_params)
                     )
+                elif pre_propagate.bounded_unitaries is not None:
+                    register = U2Register(pre_propagate.bounded_unitaries)
                 else:
                     register = U2Register(np.array(pre_propagate.operation).reshape(1, 1, 2, 2))
                 if pre_propagate.direction is Direction.LEFT:
