@@ -316,6 +316,52 @@ class TestTemplateBuilder:
         _, samplex = pre_build(circuit)
         samplex.finalize()
 
+    def test_partially_parametric_gates(self):
+        """Test gates that mix symbolic and bound parameters.
+
+        Only the symbolic parameters should become template parameters, and the bound ones
+        should be kept as they are.
+        """
+        p = Parameter("p")
+        circuit = QuantumCircuit(2)
+        circuit.u(p, 0.5, 0.7, 0)
+        circuit.r(p, 0.5, 1)
+        circuit.cu(p, 0.5, 0.7, 0.1, 0, 1)
+
+        template_state, pre_samplex = pre_build(circuit)
+        template = template_state.finalize()
+        samplex = pre_samplex.finalize()
+
+        assert [instr.operation.name for instr in template] == ["u", "r", "cu"]
+        assert [instr.operation.params[1:] for instr in template] == [
+            [0.5, 0.7],
+            [0.5],
+            [0.5, 0.7, 0.1],
+        ]
+        assert len(template.parameters) == 3
+        assert samplex.num_parameters == 1
+
+    def test_partially_parametric_gate_in_conditional(self):
+        """Test a gate that mixes symbolic and bound parameters inside a conditional."""
+        circuit = QuantumCircuit(2, 2)
+        with circuit.box([Twirl(dressing="left")]):
+            circuit.h(0)
+            circuit.noop(1)
+        with circuit.box([Twirl(dressing="right")]):
+            circuit.noop(0, 1)
+        circuit.measure(0, 0)
+        with circuit.if_test((circuit.clbits[0], 1)):
+            circuit.u(Parameter("p"), 0.5, 0.7, 1)
+
+        template_state, pre_samplex = pre_build(circuit)
+        template = template_state.finalize()
+        samplex = pre_samplex.finalize()
+
+        (if_else,) = [instr for instr in template if instr.operation.name == "if_else"]
+        (u_gate,) = if_else.operation.params[0]
+        assert u_gate.operation.params[1:] == [0.5, 0.7]
+        assert samplex.num_parameters == 1
+
 
 class TestParamCounter:
     """Test the estimate for maximum of parameters in a template circuit."""

@@ -47,6 +47,20 @@ def make_circuits():
 
     yield circuit, "parametric_expression_circuit"
 
+    a, b = Parameter("a"), Parameter("b")
+    circuit = QuantumCircuit(2)
+    circuit.u(a, 0.5, 0.7, 0)
+    circuit.r(b, 0.5, 1)
+    with circuit.box([Twirl()]):
+        circuit.cx(0, 1)
+
+    with circuit.box([Twirl(dressing="right")]):
+        circuit.noop(0, 1)
+
+    circuit.cu(a, 0.5, 0.7, 0.1, 0, 1)
+
+    yield circuit, "partially_parametric_gates_outside_boxes"
+
     circuit = QuantumCircuit(3)
     with circuit.box([Twirl()]):
         circuit.rx(Parameter("a"), 0)
