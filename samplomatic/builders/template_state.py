@@ -21,7 +21,14 @@ from qiskit.circuit.classical.expr import Stretch
 from qiskit.converters import dag_to_circuit
 from qiskit.dagcircuit import DAGCircuit
 
-from ..aliases import CircuitInstruction, ClbitIndex, DAGOpNode, ParamSpec, QubitIndex
+from ..aliases import (
+    CircuitInstruction,
+    ClbitIndex,
+    DAGOpNode,
+    ParameterExpression,
+    ParamSpec,
+    QubitIndex,
+)
 from ..exceptions import TemplateBuildError
 from .param_iter import ParamIter
 
@@ -130,17 +137,39 @@ class TemplateState:
             self.stretch_map[stretch] = new_stretch
             self.template.add_declared_stretch(new_stretch)
 
+    def _remap_params(self, params: Sequence) -> tuple[list, ParamSpec]:
+        """Replace the symbolic parameters of an instruction with new template parameters.
+
+        Only :class:`~.ParameterExpression` arguments are replaced and recorded in the returned
+        mapping. Bound (numeric) arguments are kept as they are, so that gates which mix symbolic
+        and bound arguments, such as ``u(p, 0.5, 0.7)``, only contribute their symbolic arguments
+        to the template parameters.
+
+        Args:
+            params: The parameters of an instruction.
+
+        Returns:
+            The new parameters, and the mapping from template parameter indices to the replaced
+            parameter expressions.
+        """
+        new_params = []
+        param_mapping = []
+        for param in params:
+            if isinstance(param, ParameterExpression):
+                param_mapping.append([self.param_iter.idx, param])
+                new_params.append(next(self.param_iter))
+            else:
+                new_params.append(param)
+        return new_params, param_mapping
+
     def append_remapped_gate(self, dag_op_node: DAGOpNode) -> ParamSpec:
         """Remap the parameters and qubits of a gate and append it to the circuit."""
-        new_params = []
         param_mapping = []
         new_qubits = self.qubits(self.qubit_map.get(qubit, qubit) for qubit in dag_op_node.qargs)
 
         if dag_op_node.is_parameterized():
-            for param in dag_op_node.op.params:
-                param_mapping.append([self.param_iter.idx, param])
-                new_params.append(next(self.param_iter))
-            new_operation = type(dag_op_node.op)(*new_params) if new_params else dag_op_node.op
+            new_params, param_mapping = self._remap_params(dag_op_node.op.params)
+            new_operation = type(dag_op_node.op)(*new_params) if param_mapping else dag_op_node.op
         elif isinstance(delay := dag_op_node.op, Delay) and isinstance(
             duration := delay.duration, Stretch
         ):
@@ -166,13 +195,10 @@ class TemplateState:
                 self.template.qubits[self.qubit_map[qubit]] if qubit in self.qubit_map else qubit
                 for qubit in instr.qubits
             ]
-            new_params = []
-            instr_param_mapping = []
-            for param in instr.operation.params:
-                instr_param_mapping.append([self.param_iter.idx, param])
-                new_params.append(next(self.param_iter))
-
-            new_operation = type(instr.operation)(*new_params) if new_params else instr.operation
+            new_params, instr_param_mapping = self._remap_params(instr.operation.params)
+            new_operation = (
+                type(instr.operation)(*new_params) if instr_param_mapping else instr.operation
+            )
             remapped_circuit.append(CircuitInstruction(new_operation, new_qubits, instr.clbits))
             param_mapping.extend(instr_param_mapping)
 
