@@ -15,7 +15,16 @@
 from collections.abc import Iterable, Iterator, Sequence
 from typing import Self
 
-from qiskit.circuit import ClassicalRegister, Clbit, Delay, QuantumCircuit, QuantumRegister, Qubit
+from qiskit.circuit import (
+    ClassicalRegister,
+    Clbit,
+    ControlledGate,
+    Delay,
+    Gate,
+    QuantumCircuit,
+    QuantumRegister,
+    Qubit,
+)
 from qiskit.circuit.classical import expr
 from qiskit.circuit.classical.expr import Stretch
 from qiskit.converters import dag_to_circuit
@@ -130,6 +139,15 @@ class TemplateState:
             self.stretch_map[stretch] = new_stretch
             self.template.add_declared_stretch(new_stretch)
 
+    @staticmethod
+    def _replace_params(gate: Gate, params: Sequence) -> Gate:
+        """Return a new gate of the same type and control state, with different parameters."""
+        new_gate = type(gate)(*params)
+        if isinstance(gate, ControlledGate):
+            # not a part of the parameters, and a new gate has only closed controls
+            new_gate.ctrl_state = gate.ctrl_state
+        return new_gate
+
     def append_remapped_gate(self, dag_op_node: DAGOpNode) -> ParamSpec:
         """Remap the parameters and qubits of a gate and append it to the circuit."""
         new_params = []
@@ -140,7 +158,9 @@ class TemplateState:
             for param in dag_op_node.op.params:
                 param_mapping.append([self.param_iter.idx, param])
                 new_params.append(next(self.param_iter))
-            new_operation = type(dag_op_node.op)(*new_params) if new_params else dag_op_node.op
+            new_operation = (
+                self._replace_params(dag_op_node.op, new_params) if new_params else dag_op_node.op
+            )
         elif isinstance(delay := dag_op_node.op, Delay) and isinstance(
             duration := delay.duration, Stretch
         ):
@@ -172,7 +192,9 @@ class TemplateState:
                 instr_param_mapping.append([self.param_iter.idx, param])
                 new_params.append(next(self.param_iter))
 
-            new_operation = type(instr.operation)(*new_params) if new_params else instr.operation
+            new_operation = (
+                self._replace_params(instr.operation, new_params) if new_params else instr.operation
+            )
             remapped_circuit.append(CircuitInstruction(new_operation, new_qubits, instr.clbits))
             param_mapping.extend(instr_param_mapping)
 
