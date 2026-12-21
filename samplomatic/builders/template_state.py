@@ -217,7 +217,8 @@ def param_counter(circuit: QuantumCircuit) -> Iterator[int]:
 
     Each annotated box will have 3 per qubit for the dressing, and potentially more from
     other gates. As parameters are flattened in the template circuit, each parameterized
-    instruction contributes one rather than the number of parameters in a circuit.
+    instruction contributes all of its parameters, rather than the number of distinct parameters in
+    a circuit. This includes the instructions inside of boxes and control flow.
 
     Args:
         circuit: The circuit to count the parameters of.
@@ -226,7 +227,11 @@ def param_counter(circuit: QuantumCircuit) -> Iterator[int]:
         The number of parameters of the circuit's instructions that require parameters.
     """
     for instr in circuit:
-        if instr.operation.name == "box":
+        if instr.name == "box":
             yield 5 * len(instr.qubits)
-        if instr.is_parameterized():
-            yield 3
+        if instr.is_control_flow():
+            for block in instr.params:
+                if isinstance(block, QuantumCircuit):
+                    yield from param_counter(block)
+        elif instr.is_parameterized():
+            yield len(instr.params)
