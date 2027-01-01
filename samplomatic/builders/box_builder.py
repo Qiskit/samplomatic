@@ -19,6 +19,7 @@ from qiskit.circuit import Barrier
 
 from samplomatic.constants import SUPPORTED_2Q_FRACTIONAL_GATES
 
+from .._clifford import clifford_rotation_index
 from ..aliases import DAGOpNode, ParamIndices
 from ..annotations import GATE_DEPENDENT_TWIRLING_GROUPS, GroupMode, InjectionSite
 from ..distributions import GROUP_TO_DISTRIBUTION
@@ -120,19 +121,19 @@ class BoxBuilder(Builder[TemplateState, PreSamplex, ParsableType]):
             )
 
     def _validate_fractional_gate(self, instr: DAGOpNode):
-        if instr.op.name not in SUPPORTED_2Q_FRACTIONAL_GATES:
+        if (
+            instr.op.name not in SUPPORTED_2Q_FRACTIONAL_GATES
+            or clifford_rotation_index(instr.op) is not None
+        ):
             return False
 
         if self.emission.twirl_type == GroupMode.LOCAL_PAULI:
             return not self.emission.fallback_twirl_qubits.all_elements.issuperset(instr.qargs)
 
-        if instr.op.is_parameterized() or not np.allclose(np.abs(instr.op.params), np.pi / 2):
-            raise BuildError(
-                "Non-Clifford and unbound fractional entanglers are only supported for "
-                "Twirl with 'GroupMode LOCAL_PAULI'."
-            )
-
-        return False
+        raise BuildError(
+            "Non-Clifford and unbound fractional entanglers are only supported for "
+            "Twirl with 'GroupMode LOCAL_PAULI'."
+        )
 
     def _validate_twirl_supports_measurement(self):
         """Validate that the current twirl type is compatible with measurements."""

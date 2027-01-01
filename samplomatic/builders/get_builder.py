@@ -14,12 +14,12 @@
 
 from collections.abc import Callable, Sequence
 
-import numpy as np
 from qiskit.circuit import Annotation, Qubit
 from qiskit.converters import circuit_to_dag
 
 from samplomatic.constants import SUPPORTED_2Q_FRACTIONAL_GATES
 
+from .._clifford import clifford_rotation_index
 from ..aliases import DAGOpNode
 from ..annotations import (
     GATE_DEPENDENT_TWIRLING_GROUPS,
@@ -48,9 +48,15 @@ def _local_pauli_twirls(dag) -> tuple[dict[str, QubitPartition], set[Qubit]]:
     for node in dag.topological_op_nodes():
         if node.is_standard_gate() and node.op.num_qubits == 2:
             pair = tuple(node.qargs)
-            if node.op.name in SUPPORTED_2Q_FRACTIONAL_GATES and not (
-                not node.op.is_parameterized() and np.allclose(np.abs(node.op.params), np.pi / 2)
-            ):
+            rotation_index = (
+                clifford_rotation_index(node.op)
+                if node.op.name in SUPPORTED_2Q_FRACTIONAL_GATES
+                else None
+            )
+            # Even quarter turns of RZZ are products of local Paulis, not entanglers.
+            if rotation_index in (0, 2):
+                continue
+            if node.op.name in SUPPORTED_2Q_FRACTIONAL_GATES and rotation_index is None:
                 if seen_qubits.intersection(pair):
                     raise BuildError(
                         f"Cannot use `{GroupMode.LOCAL_PAULI}` twirling on a box with multiple "
@@ -78,6 +84,10 @@ def _local_c1_twirls(dag) -> tuple[dict[str, QubitPartition], set[Qubit]]:
 
     for node in dag.topological_op_nodes():
         if node.is_standard_gate() and node.op.num_qubits == 2:
+            if node.op.name in SUPPORTED_2Q_FRACTIONAL_GATES and clifford_rotation_index(
+                node.op
+            ) in (0, 2):
+                continue
             pair = tuple(node.qargs)
             if seen_qubits.intersection(pair):
                 raise BuildError(
