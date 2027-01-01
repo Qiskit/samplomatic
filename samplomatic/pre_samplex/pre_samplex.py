@@ -39,6 +39,7 @@ from rustworkx.rustworkx import (
     weakly_connected_components,
 )
 
+from .._clifford import clifford_rotation_index
 from ..aliases import (
     ClbitIndex,
     DAGOpNode,
@@ -971,6 +972,23 @@ class PreSamplex:
         op = instr.op
         if op.name in NO_PROPAGATE:
             return
+
+        # The template retains the RZZ gate. For propagation, even quarter turns
+        # are either identity or Z⊗Z up to global phase, not the entangling RZZ
+        # Clifford represented by the lookup tables.
+        if op.name == "rzz":
+            rotation_index = clifford_rotation_index(op)
+            if rotation_index == 0:
+                return
+            if rotation_index == 2:
+                for qubit in instr.qargs:
+                    self.add_propagate(
+                        DAGOpNode(ZGate(), qargs=(qubit,)),
+                        InstructionMode.PROPAGATE,
+                        [],
+                        trace_info=trace_info,
+                    )
+                return
 
         # For PROPAGATE-mode single-qubit rotations at Clifford angles, resolve to the equivalent
         # named Clifford gate. This must happen before PrePropagate creation so that the
